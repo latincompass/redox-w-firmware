@@ -82,6 +82,9 @@ jobs:
       - name: Build original left/right/receiver firmware
         if: github.event_name == 'workflow_dispatch' && inputs.target == 'all'
         run: |
+          # Original Makefiles do not declare _build as a prerequisite of 'all'
+          mkdir -p redox-w-keyboard-basic/custom/armgcc/_build \
+                   redox-w-receiver-basic/custom/armgcc/_build
           make -C redox-w-keyboard-basic/custom/armgcc \
             SDK_ROOT="${SDK_ROOT}" GNU_INSTALL_ROOT=/usr
           make -C redox-w-receiver-basic/custom/armgcc \
