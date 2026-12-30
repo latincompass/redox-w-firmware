@@ -85,6 +85,8 @@ jobs:
           # Original Makefiles do not declare _build as a prerequisite of 'all'
           mkdir -p redox-w-keyboard-basic/custom/armgcc/_build \
                    redox-w-receiver-basic/custom/armgcc/_build
+          # SDK 11 retarget.c defines _read/_write; newer libnosys.a duplicates them
+          sed -i 's/ -lnosys//' redox-w-receiver-basic/custom/armgcc/Makefile
           make -C redox-w-keyboard-basic/custom/armgcc \
             SDK_ROOT="${SDK_ROOT}" GNU_INSTALL_ROOT=/usr
           make -C redox-w-receiver-basic/custom/armgcc \
