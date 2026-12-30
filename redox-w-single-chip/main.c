@@ -1,13 +1,13 @@
 /*
  * Redox-W single-chip keyboard transmitter
  *
- * Scans the full 5 x 14 (70-key) matrix with one Core51822B / YJ-14015
- * (nRF51822) module mounted on the left half. The right half is a passive
- * matrix extension connected via 5 shared row lines and 7 column lines.
+ * Scans the full 5 x 14 (70-key) matrix of the unified keyboard with a single
+ * Core51822B / YJ-14015 (nRF51822) module: 5 shared rows + 14 columns,
+ * all wired directly to the one MCU (no second chip, no inter-half links).
  *
  * To stay 100% compatible with the unmodified receiver and QMK redox/wireless:
- *   - pipe 0 sends the 5 left-half row bytes (7 bits per row)
- *   - pipe 1 sends the 5 right-half row bytes (7 bits per row)
+ *   - pipe 0 sends the 5 row bytes of columns 0..6  (7 bits per row)
+ *   - pipe 1 sends the 5 row bytes of columns 7..13 (7 bits per row)
  */
 
 #include "redox-w-single.h"
@@ -37,12 +37,13 @@ static uint8_t ack_payload[NRF_GZLL_CONST_MAX_PAYLOAD_LENGTH];
  * identical to the receiver's channel table. */
 static uint8_t channel_table[6] = {4, 25, 42, 63, 77, 33};
 
-/* Physical column index 0..6 on each half PCB (inner -> outer on the left,
- * outer -> inner on the right, matching the original left/right firmware):
- *   LEFT_LOCAL_COL[0]  = P0.10 (pad24, left PCB col0)
- *   LEFT_LOCAL_COL[6]  = P0.03 (pad17, left PCB col6)
- *   RIGHT_REMOTE_COL[0] = C08  (wired to right PCB col0)
- *   RIGHT_REMOTE_COL[6] = C14  (wired to right PCB col6)
+/* Physical column index 0..6 in each 7-column key block (inner -> outer on
+ * the left block, outer -> inner on the right block, matching the original
+ * left/right Gazell payload bit order):
+ *   LEFT_LOCAL_COL[0]   = P0.10 (pad24, left block col0)
+ *   LEFT_LOCAL_COL[6]   = P0.03 (pad17, left block col6)
+ *   RIGHT_REMOTE_COL[0] = C08   (right block col0)
+ *   RIGHT_REMOTE_COL[6] = C14   (right block col6)
  */
 static const uint32_t LEFT_LOCAL_COL[HALF_COLUMNS] = {
     C07, C06, C05, C04, C03, C02, C01
