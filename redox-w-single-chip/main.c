@@ -37,13 +37,11 @@ static uint8_t ack_payload[NRF_GZLL_CONST_MAX_PAYLOAD_LENGTH];
  * identical to the receiver's channel table. */
 static uint8_t channel_table[6] = {4, 25, 42, 63, 77, 33};
 
-/* Physical column index 0..6 in each 7-column key block (inner -> outer on
- * the left block, outer -> inner on the right block, matching the original
- * left/right Gazell payload bit order):
- *   LEFT_LOCAL_COL[0]   = P0.10 (pad24, left block col0)
- *   LEFT_LOCAL_COL[6]   = P0.03 (pad17, left block col6)
- *   RIGHT_REMOTE_COL[0] = C08   (right block col0)
- *   RIGHT_REMOTE_COL[6] = C14   (right block col6)
+/* Physical column pins in each 7-column key block, indexed by QMK column:
+ *   LEFT_LOCAL_COL[0]   = C07 = P0.10 (pad24, QMK col0, left outer)
+ *   LEFT_LOCAL_COL[6]   = C01 = P0.03 (pad17, QMK col6, left inner)
+ *   RIGHT_REMOTE_COL[0] = C08 = P0.21 (pad2,  QMK col7,  right inner)
+ *   RIGHT_REMOTE_COL[6] = C14 = P0.29 (pad10, QMK col13, right outer)
  */
 static const uint32_t LEFT_LOCAL_COL[HALF_COLUMNS] = {
     C07, C06, C05, C04, C03, C02, C01
@@ -69,14 +67,14 @@ static void gpio_config(void)
     }
 }
 
-/* Scan the two halves separately into 5 x 7-bit row bytes.
- * The two halves are mirrored: original COMPILE_LEFT scanned C01..C07 =
- * PCB col6 -> col0, while COMPILE_RIGHT scanned C01..C07 = PCB col0 -> col6.
- * Since each shift puts the most recently scanned column in bit0, we keep the
- * exact same scan direction for each half so the payload is bit-for-bit
- * identical to the original two-chip firmware:
- *   left  payload: bit0 = left PCB col0  (outer), bit6 = left PCB col6  (inner)
- *   right payload: bit0 = right PCB col6 (inner), bit6 = right PCB col0 (outer)
+/* Scan the two 7-column blocks separately into 5 x 7-bit row bytes in the
+ * exact bit order expected by the unmodified receiver and QMK redox/wireless:
+ *   pipe 0 (left block):  bit0 = QMK col0  (left outer),  ..., bit6 = QMK col6
+ *   pipe 1 (right block): bit0 = QMK col7  (right inner), ..., bit6 = QMK col13 (right outer)
+ * Each shift-left puts the most recently scanned column in bit0, so both loops
+ * must scan from bit6's column down to bit0's column:
+ *   left  block: C01 -> C07  (P0.03 -> P0.10)
+ *   right block: C14 -> C08  (P0.29 -> P0.21)
  */
 static void read_keys(uint8_t *left_stat, uint8_t *right_stat)
 {
@@ -97,7 +95,7 @@ static void read_keys(uint8_t *left_stat, uint8_t *right_stat)
         nrf_gpio_pin_clear(LEFT_LOCAL_COL[i]);
     }
 
-    for (uint8_t i = 0; i < HALF_COLUMNS; ++i) {
+    for (int8_t i = HALF_COLUMNS - 1; i >= 0; --i) {
         nrf_gpio_pin_set(RIGHT_REMOTE_COL[i]);
         asm volatile("nop");
         uint32_t input = NRF_GPIO->IN;
