@@ -1,0 +1,10 @@
+# Keep build scripts and sources LF so GNU make / bash work on Linux runners
+*.c   text eol=lf
+*.h   text eol=lf
+*.s   text eol=lf
+*.ld  text eol=lf
+*.sh  text eol=lf
+*.mk  text eol=lf
+Makefile text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf

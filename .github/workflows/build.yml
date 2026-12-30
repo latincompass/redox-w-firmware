@@ -1,0 +1,106 @@
+name: Build Redox-W firmware
+
+on:
+  push:
+    paths:
+      - 'redox-w-single-chip/**'
+      - 'redox-w-keyboard-basic/**'
+      - 'redox-w-receiver-basic/**'
+      - 'Makefile'
+      - '.github/workflows/build.yml'
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: 'Firmware target to build'
+        required: true
+        default: 'single'
+        type: choice
+        options:
+          - single
+          - all
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install ARM GCC toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            gcc-arm-none-eabi binutils-arm-none-eabi make unzip curl ca-certificates
+          arm-none-eabi-gcc --version
+
+      - name: Cache Nordic nRF5 SDK 11
+        id: sdk-cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/nRF5_SDK_11.0.0_89a8197.zip
+          key: nrf5-sdk-11.0.0-89a8197-v1
+
+      - name: Download Nordic nRF5 SDK 11
+        if: steps.sdk-cache.outputs.cache-hit != 'true'
+        run: |
+          curl -fL --retry 3 --retry-delay 5 \
+            -o "${RUNNER_TEMP}/nRF5_SDK_11.0.0_89a8197.zip" \
+            "https://files.nordicsemi.com/artifactory/nRF5-SDK/external/nRF5_SDK_v11.x.x/nRF5_SDK_11.0.0_89a8197.zip"
+
+      - name: Extract SDK and prepare build
+        run: |
+          unzip -q "${RUNNER_TEMP}/nRF5_SDK_11.0.0_89a8197.zip" -d "${RUNNER_TEMP}/nrf5sdk"
+          MK_POSIX=$(find "${RUNNER_TEMP}/nrf5sdk" -path '*/components/toolchain/gcc/Makefile.posix' | head -n 1)
+          if [ -z "$MK_POSIX" ]; then
+            echo "::error::Makefile.posix not found in extracted SDK"
+            exit 1
+          fi
+          SDK_ROOT=$(dirname "$(dirname "$(dirname "$(dirname "$MK_POSIX")")")")
+          echo "SDK_ROOT=${SDK_ROOT}" >> "${GITHUB_ENV}"
+          echo "Detected SDK_ROOT=${SDK_ROOT}"
+
+          # Newer binutils dropped ARM-specific --no-wchar-size-warning.
+          # Strip it on the runner only if unsupported (no repo modification).
+          if ! arm-none-eabi-ld --help 2>&1 | grep -q -- '--no-wchar-size-warning'; then
+            echo "Linker does not support --no-wchar-size-warning; patching Makefile in runner only"
+            sed -i 's/ -Wl,--no-wchar-size-warning//' \
+              redox-w-single-chip/custom/armgcc/Makefile \
+              redox-w-keyboard-basic/custom/armgcc/Makefile \
+              redox-w-receiver-basic/custom/armgcc/Makefile
+          fi
+
+      - name: Build single-chip keyboard firmware
+        run: |
+          make -C redox-w-single-chip/custom/armgcc \
+            SDK_ROOT="${SDK_ROOT}" GNU_INSTALL_ROOT=/usr
+
+      - name: Build original left/right/receiver firmware
+        if: github.event_name == 'workflow_dispatch' && inputs.target == 'all'
+        run: |
+          make -C redox-w-keyboard-basic/custom/armgcc \
+            SDK_ROOT="${SDK_ROOT}" GNU_INSTALL_ROOT=/usr
+          make -C redox-w-receiver-basic/custom/armgcc \
+            SDK_ROOT="${SDK_ROOT}" GNU_INSTALL_ROOT=/usr
+
+      - name: Upload single-chip hex
+        uses: actions/upload-artifact@v4
+        with:
+          name: redox-w-single-chip-hex
+          path: redox-w-single-chip/custom/armgcc/_build/*.hex
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Upload original firmware hex
+        if: github.event_name == 'workflow_dispatch' && inputs.target == 'all'
+        uses: actions/upload-artifact@v4
+        with:
+          name: redox-w-original-hex
+          path: |
+            redox-w-keyboard-basic/custom/armgcc/_build/*.hex
+            redox-w-receiver-basic/custom/armgcc/_build/*.hex
+          if-no-files-found: error
+          retention-days: 90
