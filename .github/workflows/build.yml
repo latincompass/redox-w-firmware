@@ -1,4 +1,5 @@
 name: Build Redox-W firmware
+run-name: "Redox-W 51822 hex: KEYBOARD-END + DONGLE-END"
 
 on:
   push:
@@ -21,7 +22,7 @@ on:
           - all
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -127,14 +128,30 @@ jobs:
           if-no-files-found: error
           retention-days: 90
 
+      - name: Commit hexes to precompiled/
+        if: github.event_name != 'pull_request'
+        run: |
+          mkdir -p precompiled
+          cp KEYBOARD-END_51822_SINGLE-CHIP_70KEYS.hex precompiled/
+          cp DONGLE-END_51822_RECEIVER.hex precompiled/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f precompiled/KEYBOARD-END_51822_SINGLE-CHIP_70KEYS.hex \
+                   precompiled/DONGLE-END_51822_RECEIVER.hex
+          if ! git diff --cached --quiet; then
+            git commit -m "CI: update keyboard-end and dongle-end 51822 hex in precompiled/"
+            git push
+          fi
+
       - name: Write flash instructions
         run: |
           {
             echo "## Redox-W nRF51822 hexes (by hardware end)"
             echo ""
-            echo "- \`KEYBOARD-END_51822_SINGLE-CHIP_70KEYS.hex\` → **键盘端**唯一那颗 YJ-14015，SWD 烧录，5×14=70 键"
-            echo "- \`DONGLE-END_51822_RECEIVER.hex\` → **Dongle 接收端**与 Pro Micro 通过 UART 配合的 51822，SWD 烧录"
-            echo "- Pro Micro 的 QMK hex 在 \`latincompass/qmk_firmware\` 仓库（\`DONGLE-END_PROMICRO_QMK_default.hex\`），走 USB bootloader 烧录"
+            echo "Ready-to-flash hexes are committed automatically to \`precompiled/\`:"
+            echo "- \`precompiled/KEYBOARD-END_51822_SINGLE-CHIP_70KEYS.hex\` → **键盘端**唯一那颗 YJ-14015，SWD 烧录，5×14=70 键"
+            echo "- \`precompiled/DONGLE-END_51822_RECEIVER.hex\` → **Dongle 接收端**与 Pro Micro 通过 UART 配合的 51822，SWD 烧录"
+            echo "- Pro Micro 的 QMK hex 在 \`latincompass/qmk_firmware\` 仓库 \`precompiled/DONGLE-END_PROMICRO_QMK_default.hex\`，走 USB bootloader 烧录"
             echo ""
             echo "三片 MCU 都要烧；旧分体 left/right 以 \`OBSOLETE_\` 标记，不要烧。"
           } >> "$GITHUB_STEP_SUMMARY"
