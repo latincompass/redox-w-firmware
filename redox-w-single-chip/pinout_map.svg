@@ -63,72 +63,72 @@
 <rect x="431.5" y="151.8" width="8" height="12" rx="1" fill="var(--viz-series-1)"/>
 <text x="423.5" y="161.8" text-anchor="end" font-size="11" fill="var(--muted-foreground)">35</text>
 <rect x="431.5" y="137.6" width="8" height="12" rx="1" fill="var(--viz-series-9)"/>
-<text x="40" y="102" font-size="13" font-weight="500" fill="var(--foreground)">列 7 ~ 13</text>
+<text x="40" y="102" font-size="13" font-weight="500" fill="var(--foreground)">列 C08 ~ C14（col7 ~ col13）</text>
 <path d="M 196 143 C 214 143, 220 157.8, 235.0 157.8" fill="none" stroke="var(--viz-series-2)" stroke-width="1.5"/>
 <rect x="40" y="132" width="156" height="22" rx="5" class="box"/>
-<text x="50" y="147" font-size="12" font-weight="500" fill="var(--foreground)">列7</text><text x="92" y="147" font-size="12" fill="var(--foreground)">pad2 · P0.21</text>
+<text x="50" y="147" font-size="12" font-weight="500" fill="var(--foreground)">C08</text><text x="92" y="147" font-size="12" fill="var(--foreground)">pad2 · P0.21</text>
 <path d="M 196 173 C 214 173, 220 172.0, 235.0 172.0" fill="none" stroke="var(--viz-series-2)" stroke-width="1.5"/>
 <rect x="40" y="162" width="156" height="22" rx="5" class="box"/>
-<text x="50" y="177" font-size="12" font-weight="500" fill="var(--foreground)">列8</text><text x="92" y="177" font-size="12" fill="var(--foreground)">pad3 · P0.22</text>
+<text x="50" y="177" font-size="12" font-weight="500" fill="var(--foreground)">C09</text><text x="92" y="177" font-size="12" fill="var(--foreground)">pad3 · P0.22</text>
 <path d="M 196 203 C 214 203, 220 186.2, 235.0 186.2" fill="none" stroke="var(--viz-series-2)" stroke-width="1.5"/>
 <rect x="40" y="192" width="156" height="22" rx="5" class="box"/>
-<text x="50" y="207" font-size="12" font-weight="500" fill="var(--foreground)">列9</text><text x="92" y="207" font-size="12" fill="var(--foreground)">pad4 · P0.23</text>
+<text x="50" y="207" font-size="12" font-weight="500" fill="var(--foreground)">C10</text><text x="92" y="207" font-size="12" fill="var(--foreground)">pad4 · P0.23</text>
 <path d="M 196 233 C 214 233, 220 200.4, 235.0 200.4" fill="none" stroke="var(--viz-series-2)" stroke-width="1.5"/>
 <rect x="40" y="222" width="156" height="22" rx="5" class="box"/>
-<text x="50" y="237" font-size="12" font-weight="500" fill="var(--foreground)">列10</text><text x="92" y="237" font-size="12" fill="var(--foreground)">pad5 · P0.24</text>
+<text x="50" y="237" font-size="12" font-weight="500" fill="var(--foreground)">C11</text><text x="92" y="237" font-size="12" fill="var(--foreground)">pad5 · P0.24</text>
 <path d="M 196 263 C 214 263, 220 214.6, 235.0 214.6" fill="none" stroke="var(--viz-series-2)" stroke-width="1.5"/>
 <rect x="40" y="252" width="156" height="22" rx="5" class="box"/>
-<text x="50" y="267" font-size="12" font-weight="500" fill="var(--foreground)">列11</text><text x="92" y="267" font-size="12" fill="var(--foreground)">pad6 · P0.25</text>
+<text x="50" y="267" font-size="12" font-weight="500" fill="var(--foreground)">C12</text><text x="92" y="267" font-size="12" fill="var(--foreground)">pad6 · P0.25</text>
 <path d="M 196 293 C 214 293, 220 257.1, 235.0 257.1" fill="none" stroke="var(--viz-series-2)" stroke-width="1.5"/>
 <rect x="40" y="282" width="156" height="22" rx="5" class="box"/>
-<text x="50" y="297" font-size="12" font-weight="500" fill="var(--foreground)">列12</text><text x="92" y="297" font-size="12" fill="var(--foreground)">pad9 · P0.28</text>
+<text x="50" y="297" font-size="12" font-weight="500" fill="var(--foreground)">C13</text><text x="92" y="297" font-size="12" fill="var(--foreground)">pad9 · P0.28</text>
 <path d="M 196 323 C 214 323, 220 271.3, 235.0 271.3" fill="none" stroke="var(--viz-series-2)" stroke-width="1.5"/>
 <rect x="40" y="312" width="156" height="22" rx="5" class="box"/>
-<text x="50" y="327" font-size="12" font-weight="500" fill="var(--foreground)">列13</text><text x="92" y="327" font-size="12" fill="var(--foreground)">pad10 · P0.29</text>
-<text x="478" y="102" font-size="13" font-weight="500" fill="var(--foreground)">行 0 ~ 4</text>
+<text x="50" y="327" font-size="12" font-weight="500" fill="var(--foreground)">C14</text><text x="92" y="327" font-size="12" fill="var(--foreground)">pad10 · P0.29</text>
+<text x="478" y="102" font-size="13" font-weight="500" fill="var(--foreground)">行 R01 ~ R05（row0 ~ row4）</text>
 <path d="M 442.5 157.8 C 460 157.8, 462 143, 478 143" fill="none" stroke="var(--viz-series-1)" stroke-width="1.5"/>
 <rect x="478" y="132" width="162" height="22" rx="5" class="box"/>
-<text x="488" y="147" font-size="12" font-weight="500" fill="var(--foreground)">行0</text><text x="530" y="147" font-size="12" fill="var(--foreground)">pad35 · P0.19</text>
+<text x="488" y="147" font-size="12" font-weight="500" fill="var(--foreground)">R01</text><text x="530" y="147" font-size="12" fill="var(--foreground)">pad35 · P0.19</text>
 <path d="M 442.5 172.0 C 460 172.0, 462 181, 478 181" fill="none" stroke="var(--viz-series-1)" stroke-width="1.5"/>
 <rect x="478" y="170" width="162" height="22" rx="5" class="box"/>
-<text x="488" y="185" font-size="12" font-weight="500" fill="var(--foreground)">行1</text><text x="530" y="185" font-size="12" fill="var(--foreground)">pad34 · P0.18</text>
+<text x="488" y="185" font-size="12" font-weight="500" fill="var(--foreground)">R02</text><text x="530" y="185" font-size="12" fill="var(--foreground)">pad34 · P0.18</text>
 <path d="M 442.5 186.2 C 460 186.2, 462 219, 478 219" fill="none" stroke="var(--viz-series-1)" stroke-width="1.5"/>
 <rect x="478" y="208" width="162" height="22" rx="5" class="box"/>
-<text x="488" y="223" font-size="12" font-weight="500" fill="var(--foreground)">行2</text><text x="530" y="223" font-size="12" fill="var(--foreground)">pad33 · P0.17</text>
+<text x="488" y="223" font-size="12" font-weight="500" fill="var(--foreground)">R03</text><text x="530" y="223" font-size="12" fill="var(--foreground)">pad33 · P0.17</text>
 <path d="M 442.5 257.1 C 460 257.1, 462 257, 478 257" fill="none" stroke="var(--viz-series-1)" stroke-width="1.5"/>
 <rect x="478" y="246" width="162" height="22" rx="5" class="box"/>
-<text x="488" y="261" font-size="12" font-weight="500" fill="var(--foreground)">行3</text><text x="530" y="261" font-size="12" fill="var(--foreground)">pad28 · P0.14</text>
+<text x="488" y="261" font-size="12" font-weight="500" fill="var(--foreground)">R04</text><text x="530" y="261" font-size="12" fill="var(--foreground)">pad28 · P0.14</text>
 <path d="M 442.5 271.3 C 460 271.3, 462 295, 478 295" fill="none" stroke="var(--viz-series-1)" stroke-width="1.5"/>
 <rect x="478" y="284" width="162" height="22" rx="5" class="box"/>
-<text x="488" y="299" font-size="12" font-weight="500" fill="var(--foreground)">行4</text><text x="530" y="299" font-size="12" fill="var(--foreground)">pad27 · P0.13</text>
-<text x="40" y="378" font-size="13" font-weight="500" fill="var(--foreground)">列 0 ~ 6（底边焊盘从右往左编号）</text>
+<text x="488" y="299" font-size="12" font-weight="500" fill="var(--foreground)">R05</text><text x="530" y="299" font-size="12" fill="var(--foreground)">pad27 · P0.13</text>
+<text x="40" y="378" font-size="13" font-weight="500" fill="var(--foreground)">列 C01 ~ C07（col0 ~ col6）</text>
 <path d="M 317.5 337.0 C 317.5 356, 79 360, 79 394" fill="none" stroke="var(--viz-series-2)" stroke-width="1.5"/>
 <rect x="40" y="394" width="78" height="44" rx="6" class="box"/>
-<text x="79" y="412" text-anchor="middle" font-size="12" font-weight="500" fill="var(--foreground)">列6</text>
+<text x="79" y="412" text-anchor="middle" font-size="12" font-weight="500" fill="var(--foreground)">C07</text>
 <text x="79" y="429" text-anchor="middle" font-size="11" fill="var(--foreground)">pad17 P0.03</text>
 <path d="M 331.6 337.0 C 331.6 356, 165 360, 165 394" fill="none" stroke="var(--viz-series-2)" stroke-width="1.5"/>
 <rect x="126" y="394" width="78" height="44" rx="6" class="box"/>
-<text x="165" y="412" text-anchor="middle" font-size="12" font-weight="500" fill="var(--foreground)">列5</text>
+<text x="165" y="412" text-anchor="middle" font-size="12" font-weight="500" fill="var(--foreground)">C06</text>
 <text x="165" y="429" text-anchor="middle" font-size="11" fill="var(--foreground)">pad18 P0.04</text>
 <path d="M 345.8 337.0 C 345.8 356, 251 360, 251 394" fill="none" stroke="var(--viz-series-2)" stroke-width="1.5"/>
 <rect x="212" y="394" width="78" height="44" rx="6" class="box"/>
-<text x="251" y="412" text-anchor="middle" font-size="12" font-weight="500" fill="var(--foreground)">列4</text>
+<text x="251" y="412" text-anchor="middle" font-size="12" font-weight="500" fill="var(--foreground)">C05</text>
 <text x="251" y="429" text-anchor="middle" font-size="11" fill="var(--foreground)">pad19 P0.05</text>
 <path d="M 360.0 337.0 C 360.0 356, 337 360, 337 394" fill="none" stroke="var(--viz-series-2)" stroke-width="1.5"/>
 <rect x="298" y="394" width="78" height="44" rx="6" class="box"/>
-<text x="337" y="412" text-anchor="middle" font-size="12" font-weight="500" fill="var(--foreground)">列3</text>
+<text x="337" y="412" text-anchor="middle" font-size="12" font-weight="500" fill="var(--foreground)">C04</text>
 <text x="337" y="429" text-anchor="middle" font-size="11" fill="var(--foreground)">pad20 P0.06</text>
 <path d="M 374.2 337.0 C 374.2 356, 423 360, 423 394" fill="none" stroke="var(--viz-series-2)" stroke-width="1.5"/>
 <rect x="384" y="394" width="78" height="44" rx="6" class="box"/>
-<text x="423" y="412" text-anchor="middle" font-size="12" font-weight="500" fill="var(--foreground)">列2</text>
+<text x="423" y="412" text-anchor="middle" font-size="12" font-weight="500" fill="var(--foreground)">C03</text>
 <text x="423" y="429" text-anchor="middle" font-size="11" fill="var(--foreground)">pad21 P0.07</text>
 <path d="M 402.6 337.0 C 402.6 356, 509 360, 509 394" fill="none" stroke="var(--viz-series-2)" stroke-width="1.5"/>
 <rect x="470" y="394" width="78" height="44" rx="6" class="box"/>
-<text x="509" y="412" text-anchor="middle" font-size="12" font-weight="500" fill="var(--foreground)">列1</text>
+<text x="509" y="412" text-anchor="middle" font-size="12" font-weight="500" fill="var(--foreground)">C02</text>
 <text x="509" y="429" text-anchor="middle" font-size="11" fill="var(--foreground)">pad23 P0.09</text>
 <path d="M 416.8 337.0 C 416.8 356, 595 360, 595 394" fill="none" stroke="var(--viz-series-2)" stroke-width="1.5"/>
 <rect x="556" y="394" width="78" height="44" rx="6" class="box"/>
-<text x="595" y="412" text-anchor="middle" font-size="12" font-weight="500" fill="var(--foreground)">列0</text>
+<text x="595" y="412" text-anchor="middle" font-size="12" font-weight="500" fill="var(--foreground)">C01</text>
 <text x="595" y="429" text-anchor="middle" font-size="11" fill="var(--foreground)">pad24 P0.10</text>
 <rect x="40" y="462" width="600" height="62" rx="8" fill="var(--muted)" stroke="var(--border)" stroke-width="0.5"/>
 <text x="54" y="483" font-size="12" font-weight="500" fill="var(--foreground)">电源与烧录脚</text>
