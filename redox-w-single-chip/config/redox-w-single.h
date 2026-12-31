@@ -23,13 +23,13 @@
  * (GND/SWDIO/SWCLK/VCC) is the only programming connector needed.
  *
  * Pin assignment (YJ-14015 pad -> nRF51822 P0.x -> matrix signal):
- *   row0  pad35 / P0.19 (R01)      col0   pad24 / P0.10 (C07)
- *   row1  pad34 / P0.18 (R02)      col1   pad23 / P0.09 (C06)
- *   row2  pad33 / P0.17 (R03)      col2   pad21 / P0.07 (C05)
+ *   row0  pad35 / P0.19 (R01)      col0   pad24 / P0.10 (C01)
+ *   row1  pad34 / P0.18 (R02)      col1   pad23 / P0.09 (C02)
+ *   row2  pad33 / P0.17 (R03)      col2   pad21 / P0.07 (C03)
  *   row3  pad28 / P0.14 (R04)      col3   pad20 / P0.06 (C04)
- *   row4  pad27 / P0.13 (R05)      col4   pad19 / P0.05 (C03)
- *                                  col5   pad18 / P0.04 (C02)
- *   col7  pad2  / P0.21 (C08)      col6   pad17 / P0.03 (C01)
+ *   row4  pad27 / P0.13 (R05)      col4   pad19 / P0.05 (C05)
+ *                                  col5   pad18 / P0.04 (C06)
+ *   col7  pad2  / P0.21 (C08)      col6   pad17 / P0.03 (C07)
  *   col8  pad3  / P0.22 (C09)
  *   col9  pad4  / P0.23 (C10)      VCC    pad12          GND  pad1 / pad11
  *   col10 pad5  / P0.24 (C11)      SWDIO  pad31          SWCLK pad32
@@ -47,23 +47,23 @@
  *   pad36=P0.20
  */
 
-/* Columns 0..6 (left key block; same P0 pins as original COMPILE_LEFT) */
-#define C01 3     /* P0.03, pad17, col0 */
-#define C02 4     /* P0.04, pad18, col1 */
-#define C03 5     /* P0.05, pad19, col2 */
-#define C04 6     /* P0.06, pad20, col3 */
-#define C05 7     /* P0.07, pad21, col4 */
-#define C06 9     /* P0.09, pad23, col5 */
-#define C07 10    /* P0.10, pad24, col6 */
+/* Columns C01..C07 = QMK col0..col6 (left key block, physical left -> right) */
+#define C01 10    /* P0.10, pad24, col0 (left outer)  */
+#define C02 9     /* P0.09, pad23, col1               */
+#define C03 7     /* P0.07, pad21, col2               */
+#define C04 6     /* P0.06, pad20, col3               */
+#define C05 5     /* P0.05, pad19, col4               */
+#define C06 4     /* P0.04, pad18, col5               */
+#define C07 3     /* P0.03, pad17, col6 (left inner)  */
 
-/* Columns 7..13 (right key block; uses previously idle GPIO) */
-#define C08 21    /* P0.21, pad2,  col7  (right col0) */
-#define C09 22    /* P0.22, pad3,  col8  (right col1) */
-#define C10 23    /* P0.23, pad4,  col9  (right col2) */
-#define C11 24    /* P0.24, pad5,  col10 (right col3) */
-#define C12 25    /* P0.25, pad6,  col11 (right col4) */
-#define C13 28    /* P0.28, pad9,  col12 (right col5) */
-#define C14 29    /* P0.29, pad10, col13 (right col6) */
+/* Columns C08..C14 = QMK col7..col13 (right key block, physical left -> right) */
+#define C08 21    /* P0.21, pad2,  col7  (right inner) */
+#define C09 22    /* P0.22, pad3,  col8               */
+#define C10 23    /* P0.23, pad4,  col9               */
+#define C11 24    /* P0.24, pad5,  col10              */
+#define C12 25    /* P0.25, pad6,  col11              */
+#define C13 28    /* P0.28, pad9,  col12              */
+#define C14 29    /* P0.29, pad10, col13 (right outer) */
 
 /* Shared rows: left rowN and right rowN are wired together */
 #define R01 19    /* P0.19, pad35, row0 */
