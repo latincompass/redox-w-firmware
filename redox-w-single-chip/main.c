@@ -1,13 +1,17 @@
 /*
- * Redox-W single-chip keyboard transmitter
+ * Redox-W single-chip unified keyboard transmitter
  *
  * Scans the full 5 x 14 (70-key) matrix of the unified keyboard with a single
  * Core51822B / YJ-14015 (nRF51822) module: 5 shared rows + 14 columns,
  * all wired directly to the one MCU (no second chip, no inter-half links).
  *
- * To stay 100% compatible with the unmodified receiver and QMK redox/wireless:
- *   - pipe 0 sends the 5 row bytes of columns 0..6  (7 bits per row)
- *   - pipe 1 sends the 5 row bytes of columns 7..13 (7 bits per row)
+ * Pure unified protocol:
+ *   - one Gazell pipe (pipe 0), base_address_0 only
+ *   - one 10-byte payload: for each row r, byte[2*r] = cols 0..6,
+ *     byte[2*r+1] = cols 7..13. This is exactly the 10-byte matrix that
+ *     QMK redox/wireless reconstructs from UART as
+ *     row = uart[2*r] | (uart[2*r+1] << 7).
+ *   - the Dongle receiver copies this payload straight to its UART buffer.
  */
 
 #include "redox-w-single.h"
@@ -37,20 +41,18 @@ static uint8_t ack_payload[NRF_GZLL_CONST_MAX_PAYLOAD_LENGTH];
  * identical to the receiver's channel table. */
 static uint8_t channel_table[6] = {4, 25, 42, 63, 77, 33};
 
-/* Physical column pins in each 7-column key block, indexed by QMK column:
- *   LEFT_LOCAL_COL[0]   = C07 = P0.10 (pad24, QMK col0, left outer)
- *   LEFT_LOCAL_COL[6]   = C01 = P0.03 (pad17, QMK col6, left inner)
- *   RIGHT_REMOTE_COL[0] = C08 = P0.21 (pad2,  QMK col7,  right inner)
- *   RIGHT_REMOTE_COL[6] = C14 = P0.29 (pad10, QMK col13, right outer)
+/* Physical column pins indexed by QMK column 0..13:
+ *   COL_PINS[0]  = C07 = P0.10 (pad24, QMK col0,  left outer)
+ *   COL_PINS[6]  = C01 = P0.03 (pad17, QMK col6,  left inner)
+ *   COL_PINS[7]  = C08 = P0.21 (pad2,  QMK col7,  right inner)
+ *   COL_PINS[13] = C14 = P0.29 (pad10, QMK col13, right outer)
  */
-static const uint32_t LEFT_LOCAL_COL[HALF_COLUMNS] = {
-    C07, C06, C05, C04, C03, C02, C01
-};
-static const uint32_t RIGHT_REMOTE_COL[HALF_COLUMNS] = {
+static const uint32_t COL_PINS[COLUMNS] = {
+    C07, C06, C05, C04, C03, C02, C01,
     C08, C09, C10, C11, C12, C13, C14
 };
 
-/* Shared rows: left row0..row4 == right row0..row4 */
+/* Shared rows: row0..row4 */
 static const uint32_t ROW_PINS[ROWS] = { R01, R02, R03, R04, R05 };
 
 static void gpio_config(void)
@@ -59,50 +61,38 @@ static void gpio_config(void)
         nrf_gpio_cfg_sense_input(ROW_PINS[r], NRF_GPIO_PIN_PULLDOWN, NRF_GPIO_PIN_SENSE_HIGH);
     }
 
-    for (uint8_t c = 0; c < HALF_COLUMNS; ++c) {
-        nrf_gpio_cfg_output(LEFT_LOCAL_COL[c]);
-        nrf_gpio_pin_clear(LEFT_LOCAL_COL[c]);
-        nrf_gpio_cfg_output(RIGHT_REMOTE_COL[c]);
-        nrf_gpio_pin_clear(RIGHT_REMOTE_COL[c]);
+    for (uint8_t c = 0; c < COLUMNS; ++c) {
+        nrf_gpio_cfg_output(COL_PINS[c]);
+        nrf_gpio_pin_clear(COL_PINS[c]);
     }
 }
 
-/* Scan the two 7-column blocks separately into 5 x 7-bit row bytes in the
- * exact bit order expected by the unmodified receiver and QMK redox/wireless:
- *   pipe 0 (left block):  bit0 = QMK col0  (left outer),  ..., bit6 = QMK col6
- *   pipe 1 (right block): bit0 = QMK col7  (right inner), ..., bit6 = QMK col13 (right outer)
- * Each shift-left puts the most recently scanned column in bit0, so both loops
- * must scan from bit6's column down to bit0's column:
- *   left  block: C01 -> C07  (P0.03 -> P0.10)
- *   right block: C14 -> C08  (P0.29 -> P0.21)
+/* Scan all 14 columns into one 10-byte matrix buffer:
+ *   keys_buffer[2*r]     = bits 0..6  -> QMK columns 0..6
+ *   keys_buffer[2*r + 1] = bits 0..6  -> QMK columns 7..13
+ * Scanning COL_PINS[13] down to COL_PINS[0] with shift-left puts QMK col c
+ * in bit c of a 14-bit row, so the low byte is col0..6 and the high byte is
+ * col7..13, matching QMK's uart[2*r] | (uart[2*r+1] << 7) exactly.
  */
-static void read_keys(uint8_t *left_stat, uint8_t *right_stat)
+static void read_keys(uint8_t *keys_buffer)
 {
-    for (uint8_t r = 0; r < ROWS; ++r) {
-        left_stat[r] = 0;
-        right_stat[r] = 0;
-    }
+    uint16_t row_bits[ROWS] = {0};
 
-    for (int8_t i = HALF_COLUMNS - 1; i >= 0; --i) {
+    for (int8_t c = COLUMNS - 1; c >= 0; --c) {
         /* Force one cycle gap between driving the column and sampling IN.
          * NRF_GPIO->OUTSET and NRF_GPIO->IN are volatile. */
-        nrf_gpio_pin_set(LEFT_LOCAL_COL[i]);
+        nrf_gpio_pin_set(COL_PINS[c]);
         asm volatile("nop");
         uint32_t input = NRF_GPIO->IN;
         for (uint8_t r = 0; r < ROWS; ++r) {
-            left_stat[r] = (uint8_t)((left_stat[r] << 1) | ((input >> ROW_PINS[r]) & 1));
+            row_bits[r] = (uint16_t)((row_bits[r] << 1) | ((input >> ROW_PINS[r]) & 1));
         }
-        nrf_gpio_pin_clear(LEFT_LOCAL_COL[i]);
+        nrf_gpio_pin_clear(COL_PINS[c]);
     }
 
-    for (int8_t i = HALF_COLUMNS - 1; i >= 0; --i) {
-        nrf_gpio_pin_set(RIGHT_REMOTE_COL[i]);
-        asm volatile("nop");
-        uint32_t input = NRF_GPIO->IN;
-        for (uint8_t r = 0; r < ROWS; ++r) {
-            right_stat[r] = (uint8_t)((right_stat[r] << 1) | ((input >> ROW_PINS[r]) & 1));
-        }
-        nrf_gpio_pin_clear(RIGHT_REMOTE_COL[i]);
+    for (uint8_t r = 0; r < ROWS; ++r) {
+        keys_buffer[2 * r]     = (uint8_t)(row_bits[r] & 0x7F);
+        keys_buffer[2 * r + 1] = (uint8_t)((row_bits[r] >> 7) & 0x7F);
     }
 }
 
@@ -136,9 +126,8 @@ static void handle_inactivity(const uint8_t *keys_buffer)
             nrf_drv_rtc_disable(&rtc);
             /* Leave all columns driven high so a key press can wake the
              * pulldown+sense-high row inputs from SYSTEMOFF. */
-            for (uint8_t c = 0; c < HALF_COLUMNS; ++c) {
-                nrf_gpio_pin_set(LEFT_LOCAL_COL[c]);
-                nrf_gpio_pin_set(RIGHT_REMOTE_COL[c]);
+            for (uint8_t c = 0; c < COLUMNS; ++c) {
+                nrf_gpio_pin_set(COL_PINS[c]);
             }
             inactivity_ticks = 0;
             NRF_POWER->SYSTEMOFF = 1;
@@ -156,9 +145,9 @@ static void handle_send(const uint8_t *keys_buffer)
     if (compare_keys(keys_buffer, keys_snapshot, 2 * ROWS)) {
         debounce_ticks++;
         if (debounce_ticks == DEBOUNCE) {
-            /* Receiver stores pipe 0 at matrix[2*r] and pipe 1 at matrix[2*r+1]. */
-            nrf_gzll_add_packet_to_tx_fifo(0, &keys_snapshot[0], ROWS);
-            nrf_gzll_add_packet_to_tx_fifo(1, &keys_snapshot[ROWS], ROWS);
+            /* Single 10-byte payload on pipe 0; receiver copies it straight
+             * into its 10-byte matrix buffer for the UART poll from QMK. */
+            nrf_gzll_add_packet_to_tx_fifo(0, keys_snapshot, 2 * ROWS);
             debounce_ticks = 0;
         }
     } else {
@@ -174,7 +163,7 @@ static void tick(nrf_drv_rtc_int_type_t int_type)
 {
     uint8_t keys_buffer[2 * ROWS];
 
-    read_keys(&keys_buffer[0], &keys_buffer[ROWS]);
+    read_keys(keys_buffer);
     handle_inactivity(keys_buffer);
     handle_send(keys_buffer);
 }
@@ -202,8 +191,9 @@ int main(void)
     nrf_gzll_set_datarate(NRF_GZLL_DATARATE_1MBIT);
     nrf_gzll_set_timeslot_period(900);
 
+    /* Only pipe 0 is used in the unified protocol. */
     nrf_gzll_set_base_address_0(0x01020304);
-    nrf_gzll_set_base_address_1(0x05060708);
+    nrf_gzll_set_base_address_1(0x05060708); /* unused, kept for Gazell default */
 
     nrf_gzll_enable();
 

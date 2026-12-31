@@ -22,7 +22,8 @@
 
 
 // Define payload length
-#define PAYLOAD_LENGTH 5 ///< 5 byte payload length
+// Unified single-pipe protocol: 5 rows x 2 bytes = 10 bytes (14 bits per row).
+#define PAYLOAD_LENGTH 10 ///< 10 byte payload length
 
 #define MATRIX_ROWS 10
 
@@ -88,9 +89,9 @@ int main(void)
     nrf_gzll_set_datarate(NRF_GZLL_DATARATE_1MBIT);
     nrf_gzll_set_timeslot_period(900);
 
-    // Addressing
+    // Addressing (only pipe 0 is used by the unified keyboard)
     nrf_gzll_set_base_address_0(0x01020304);
-    nrf_gzll_set_base_address_1(0x05060708);
+    nrf_gzll_set_base_address_1(0x05060708); /* unused, kept for Gazell default */
 
     // Enable Gazell to start sending over the air
     nrf_gzll_enable();
@@ -100,17 +101,13 @@ int main(void)
     // main loop
     while (true)
     {
-        for (int pipe = 0; pipe < 2; pipe++) {
-            if (!nrf_gzll_get_rx_fifo_packet_count(pipe)) {
-                continue;
-            }
-
+        if (nrf_gzll_get_rx_fifo_packet_count(0)) {
             uint32_t payload_len = PAYLOAD_LENGTH;
             uint8_t payload[PAYLOAD_LENGTH];
-            bool ret = nrf_gzll_fetch_packet_from_rx_fifo(pipe, payload, &payload_len);
+            bool ret = nrf_gzll_fetch_packet_from_rx_fifo(0, payload, &payload_len);
             if (ret && payload_len == PAYLOAD_LENGTH) {
                 for (int i = 0; i < PAYLOAD_LENGTH; i++) {
-                    matrix[i * 2 + pipe] = payload[i];
+                    matrix[i] = payload[i];
                 }
             }
         }

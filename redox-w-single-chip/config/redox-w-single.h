@@ -10,9 +10,10 @@
  *   - 14 columns,     col0..col6 (left block) and col7..col13 (right block)
  * No second MCU, no inter-half long wires, no external pulldowns required.
  *
- * Two 5-byte payloads (7 bits per row) are sent on Gazell pipe 0 (left block)
- * and pipe 1 (right block) so the existing receiver and QMK redox/wireless
- * firmware need NO changes. See pinout_map.svg for the pad/row/column drawing.
+ * One 10-byte payload (5 rows x 2 bytes = 14 bits per row) is sent on a single
+ * Gazell pipe 0; the Dongle receiver copies it straight into its 10-byte UART
+ * matrix buffer, so the Pro Micro / QMK redox/wireless firmware needs NO changes.
+ * See pinout_map.svg for the pad/row/column drawing.
  *
  * Hardware notes (verified against redox_rev1.sch/.net and the author's
  * Hackaday build log): the board has ONLY switches, 1N4148 diodes, a CR2032
