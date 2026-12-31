@@ -1,0 +1,1284 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1414" width="100%" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<title>QMK 2.4G 一体化键盘 · 键盘端原理图（YJ-14015 单芯片，5×14 共 70 键）</title>
+<rect width="2000" height="1414" fill="#ffffff"/>
+<rect x="24" y="24" width="1952" height="1366" fill="none" stroke="#0f172a" stroke-width="2"/>
+<rect x="52" y="86" width="400" height="340" rx="6" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="64" y="108" font-size="13" fill="#0f172a" text-anchor="start" font-weight="700">① 电源 / 去耦（CR2032 3V）</text>
+<line x1="112" y1="200" x2="112" y2="280" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="112" y1="286" x2="112" y2="370" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="82" y1="280" x2="142" y2="280" stroke="#1e293b" stroke-width="2"/>
+<line x1="92" y1="286" x2="132" y2="286" stroke="#1e293b" stroke-width="3.2"/>
+<text x="88" y="266" font-size="9.5" fill="#0f172a" text-anchor="end" font-weight="700">BT1</text>
+<text x="60" y="308" font-size="8.5" fill="#64748b" text-anchor="start" font-weight="400">CR2032 3V</text>
+<line x1="112" y1="200" x2="146" y2="200" stroke="#1e293b" stroke-width="1.6"/>
+<circle cx="146" cy="200" r="2.6" fill="#1e293b"/>
+<circle cx="182" cy="200" r="2.6" fill="#1e293b"/>
+<line x1="146" y1="200" x2="179" y2="190" stroke="#1e293b" stroke-width="1.8"/>
+<line x1="182" y1="200" x2="392" y2="200" stroke="#1e293b" stroke-width="1.6"/>
+<text x="164" y="176" font-size="9" fill="#0f172a" text-anchor="middle" font-weight="700">SW1 电源开关</text>
+<text x="392" y="190" font-size="10" fill="#dc2626" text-anchor="end" font-weight="700">VCC</text>
+<line x1="250" y1="200" x2="250" y2="278" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="250" y1="286" x2="250" y2="370" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="230" y1="278" x2="270" y2="278" stroke="#1e293b" stroke-width="1.8"/>
+<line x1="230" y1="286" x2="270" y2="286" stroke="#1e293b" stroke-width="1.8"/>
+<text x="275" y="276" font-size="8.5" fill="#0f172a" text-anchor="start" font-weight="400">C1 100nF</text>
+<line x1="360" y1="200" x2="360" y2="278" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="360" y1="286" x2="360" y2="370" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="340" y1="278" x2="380" y2="278" stroke="#1e293b" stroke-width="1.8"/>
+<line x1="340" y1="286" x2="380" y2="286" stroke="#1e293b" stroke-width="1.8"/>
+<text x="385" y="276" font-size="8.5" fill="#0f172a" text-anchor="start" font-weight="400">C2 1µF</text>
+<line x1="112" y1="370" x2="392" y2="370" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="112" y1="370" x2="112" y2="380" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="96" y1="380" x2="128" y2="380" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="102" y1="385" x2="122" y2="385" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="107" y1="390" x2="117" y2="390" stroke="#1e293b" stroke-width="1.6"/>
+<text x="392" y="359" font-size="10" fill="#1e293b" text-anchor="end" font-weight="700">GND</text>
+<text x="64" y="404" font-size="8.5" fill="#64748b" text-anchor="start" font-weight="400">VCC → U1 pad12 ; GND → U1 pad1 / pad11</text>
+<rect x="480" y="86" width="620" height="370" rx="6" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="492" y="108" font-size="13" fill="#0f172a" text-anchor="start" font-weight="700">② 主控 U1：YJ-14015（Core51822B / nRF51822）</text>
+<rect x="640" y="150" width="300" height="240" rx="4" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+<text x="790.0" y="252" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="700">U1</text>
+<text x="790.0" y="270" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="500">YJ-14015</text>
+<text x="790.0" y="286" font-size="8.5" fill="#64748b" text-anchor="middle" font-weight="400">nRF51822 · 2.4G</text>
+<text x="790.0" y="300" font-size="8.5" fill="#64748b" text-anchor="middle" font-weight="400">单芯片 · 5×14 · Gazell</text>
+<line x1="640" y1="170.0" x2="604" y2="170.0" stroke="#1e293b" stroke-width="1.6"/>
+<text x="636" y="167.5" font-size="7" fill="#64748b" text-anchor="end" font-weight="400">24</text>
+<text x="647" y="173.0" font-size="8.2" fill="#0f172a" text-anchor="start" font-weight="400">P0.10</text>
+<text x="600" y="173.0" font-size="9" fill="#2563eb" text-anchor="end" font-weight="700">C01</text>
+<line x1="640" y1="185.2" x2="604" y2="185.2" stroke="#1e293b" stroke-width="1.6"/>
+<text x="636" y="182.7" font-size="7" fill="#64748b" text-anchor="end" font-weight="400">23</text>
+<text x="647" y="188.2" font-size="8.2" fill="#0f172a" text-anchor="start" font-weight="400">P0.09</text>
+<text x="600" y="188.2" font-size="9" fill="#2563eb" text-anchor="end" font-weight="700">C02</text>
+<line x1="640" y1="200.4" x2="604" y2="200.4" stroke="#1e293b" stroke-width="1.6"/>
+<text x="636" y="197.9" font-size="7" fill="#64748b" text-anchor="end" font-weight="400">21</text>
+<text x="647" y="203.4" font-size="8.2" fill="#0f172a" text-anchor="start" font-weight="400">P0.07</text>
+<text x="600" y="203.4" font-size="9" fill="#2563eb" text-anchor="end" font-weight="700">C03</text>
+<line x1="640" y1="215.6" x2="604" y2="215.6" stroke="#1e293b" stroke-width="1.6"/>
+<text x="636" y="213.1" font-size="7" fill="#64748b" text-anchor="end" font-weight="400">20</text>
+<text x="647" y="218.6" font-size="8.2" fill="#0f172a" text-anchor="start" font-weight="400">P0.06</text>
+<text x="600" y="218.6" font-size="9" fill="#2563eb" text-anchor="end" font-weight="700">C04</text>
+<line x1="640" y1="230.8" x2="604" y2="230.8" stroke="#1e293b" stroke-width="1.6"/>
+<text x="636" y="228.3" font-size="7" fill="#64748b" text-anchor="end" font-weight="400">19</text>
+<text x="647" y="233.8" font-size="8.2" fill="#0f172a" text-anchor="start" font-weight="400">P0.05</text>
+<text x="600" y="233.8" font-size="9" fill="#2563eb" text-anchor="end" font-weight="700">C05</text>
+<line x1="640" y1="246.0" x2="604" y2="246.0" stroke="#1e293b" stroke-width="1.6"/>
+<text x="636" y="243.5" font-size="7" fill="#64748b" text-anchor="end" font-weight="400">18</text>
+<text x="647" y="249.0" font-size="8.2" fill="#0f172a" text-anchor="start" font-weight="400">P0.04</text>
+<text x="600" y="249.0" font-size="9" fill="#2563eb" text-anchor="end" font-weight="700">C06</text>
+<line x1="640" y1="261.2" x2="604" y2="261.2" stroke="#1e293b" stroke-width="1.6"/>
+<text x="636" y="258.7" font-size="7" fill="#64748b" text-anchor="end" font-weight="400">17</text>
+<text x="647" y="264.2" font-size="8.2" fill="#0f172a" text-anchor="start" font-weight="400">P0.03</text>
+<text x="600" y="264.2" font-size="9" fill="#2563eb" text-anchor="end" font-weight="700">C07</text>
+<line x1="640" y1="276.4" x2="604" y2="276.4" stroke="#1e293b" stroke-width="1.6"/>
+<text x="636" y="273.9" font-size="7" fill="#64748b" text-anchor="end" font-weight="400">2</text>
+<text x="647" y="279.4" font-size="8.2" fill="#0f172a" text-anchor="start" font-weight="400">P0.21</text>
+<text x="600" y="279.4" font-size="9" fill="#2563eb" text-anchor="end" font-weight="700">C08</text>
+<line x1="640" y1="291.6" x2="604" y2="291.6" stroke="#1e293b" stroke-width="1.6"/>
+<text x="636" y="289.1" font-size="7" fill="#64748b" text-anchor="end" font-weight="400">3</text>
+<text x="647" y="294.6" font-size="8.2" fill="#0f172a" text-anchor="start" font-weight="400">P0.22</text>
+<text x="600" y="294.6" font-size="9" fill="#2563eb" text-anchor="end" font-weight="700">C09</text>
+<line x1="640" y1="306.79999999999995" x2="604" y2="306.79999999999995" stroke="#1e293b" stroke-width="1.6"/>
+<text x="636" y="304.29999999999995" font-size="7" fill="#64748b" text-anchor="end" font-weight="400">4</text>
+<text x="647" y="309.79999999999995" font-size="8.2" fill="#0f172a" text-anchor="start" font-weight="400">P0.23</text>
+<text x="600" y="309.79999999999995" font-size="9" fill="#2563eb" text-anchor="end" font-weight="700">C10</text>
+<line x1="640" y1="322.0" x2="604" y2="322.0" stroke="#1e293b" stroke-width="1.6"/>
+<text x="636" y="319.5" font-size="7" fill="#64748b" text-anchor="end" font-weight="400">5</text>
+<text x="647" y="325.0" font-size="8.2" fill="#0f172a" text-anchor="start" font-weight="400">P0.24</text>
+<text x="600" y="325.0" font-size="9" fill="#2563eb" text-anchor="end" font-weight="700">C11</text>
+<line x1="640" y1="337.2" x2="604" y2="337.2" stroke="#1e293b" stroke-width="1.6"/>
+<text x="636" y="334.7" font-size="7" fill="#64748b" text-anchor="end" font-weight="400">6</text>
+<text x="647" y="340.2" font-size="8.2" fill="#0f172a" text-anchor="start" font-weight="400">P0.25</text>
+<text x="600" y="340.2" font-size="9" fill="#2563eb" text-anchor="end" font-weight="700">C12</text>
+<line x1="640" y1="352.4" x2="604" y2="352.4" stroke="#1e293b" stroke-width="1.6"/>
+<text x="636" y="349.9" font-size="7" fill="#64748b" text-anchor="end" font-weight="400">9</text>
+<text x="647" y="355.4" font-size="8.2" fill="#0f172a" text-anchor="start" font-weight="400">P0.28</text>
+<text x="600" y="355.4" font-size="9" fill="#2563eb" text-anchor="end" font-weight="700">C13</text>
+<line x1="640" y1="367.6" x2="604" y2="367.6" stroke="#1e293b" stroke-width="1.6"/>
+<text x="636" y="365.1" font-size="7" fill="#64748b" text-anchor="end" font-weight="400">10</text>
+<text x="647" y="370.6" font-size="8.2" fill="#0f172a" text-anchor="start" font-weight="400">P0.29</text>
+<text x="600" y="370.6" font-size="9" fill="#2563eb" text-anchor="end" font-weight="700">C14</text>
+<line x1="940" y1="176" x2="976" y2="176" stroke="#1e293b" stroke-width="1.6"/>
+<text x="944" y="173.5" font-size="7" fill="#64748b" text-anchor="start" font-weight="400">35</text>
+<text x="933" y="179" font-size="8.2" fill="#0f172a" text-anchor="end" font-weight="400">P0.19</text>
+<text x="980" y="179" font-size="9" fill="#16a34a" text-anchor="start" font-weight="700">R01</text>
+<line x1="940" y1="196" x2="976" y2="196" stroke="#1e293b" stroke-width="1.6"/>
+<text x="944" y="193.5" font-size="7" fill="#64748b" text-anchor="start" font-weight="400">34</text>
+<text x="933" y="199" font-size="8.2" fill="#0f172a" text-anchor="end" font-weight="400">P0.18</text>
+<text x="980" y="199" font-size="9" fill="#16a34a" text-anchor="start" font-weight="700">R02</text>
+<line x1="940" y1="216" x2="976" y2="216" stroke="#1e293b" stroke-width="1.6"/>
+<text x="944" y="213.5" font-size="7" fill="#64748b" text-anchor="start" font-weight="400">33</text>
+<text x="933" y="219" font-size="8.2" fill="#0f172a" text-anchor="end" font-weight="400">P0.17</text>
+<text x="980" y="219" font-size="9" fill="#16a34a" text-anchor="start" font-weight="700">R03</text>
+<line x1="940" y1="236" x2="976" y2="236" stroke="#1e293b" stroke-width="1.6"/>
+<text x="944" y="233.5" font-size="7" fill="#64748b" text-anchor="start" font-weight="400">28</text>
+<text x="933" y="239" font-size="8.2" fill="#0f172a" text-anchor="end" font-weight="400">P0.14</text>
+<text x="980" y="239" font-size="9" fill="#16a34a" text-anchor="start" font-weight="700">R04</text>
+<line x1="940" y1="256" x2="976" y2="256" stroke="#1e293b" stroke-width="1.6"/>
+<text x="944" y="253.5" font-size="7" fill="#64748b" text-anchor="start" font-weight="400">27</text>
+<text x="933" y="259" font-size="8.2" fill="#0f172a" text-anchor="end" font-weight="400">P0.13</text>
+<text x="980" y="259" font-size="9" fill="#16a34a" text-anchor="start" font-weight="700">R05</text>
+<line x1="790" y1="150" x2="790" y2="114" stroke="#1e293b" stroke-width="1.6"/>
+<text x="795" y="146" font-size="7" fill="#64748b" text-anchor="start" font-weight="400">12</text>
+<text x="790" y="165" font-size="8" fill="#0f172a" text-anchor="middle" font-weight="400">VCC</text>
+<text x="790" y="110" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="700">VCC</text>
+<line x1="860" y1="150" x2="860" y2="118" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="860" y1="118" x2="860" y2="108" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="844" y1="108" x2="876" y2="108" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="850" y1="103" x2="870" y2="103" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="855" y1="98" x2="865" y2="98" stroke="#1e293b" stroke-width="1.6"/>
+<text x="865" y="146" font-size="7" fill="#64748b" text-anchor="start" font-weight="400">1,11</text>
+<text x="860" y="165" font-size="8" fill="#0f172a" text-anchor="middle" font-weight="400">GND</text>
+<line x1="740" y1="390" x2="740" y2="418" stroke="#1e293b" stroke-width="1.6"/>
+<text x="745" y="399" font-size="7" fill="#64748b" text-anchor="start" font-weight="400">31</text>
+<text x="740" y="383" font-size="8" fill="#0f172a" text-anchor="middle" font-weight="400">SWDIO</text>
+<text x="740" y="433" font-size="9.5" fill="#7c3aed" text-anchor="middle" font-weight="700">SWDIO</text>
+<line x1="840" y1="390" x2="840" y2="418" stroke="#1e293b" stroke-width="1.6"/>
+<text x="845" y="399" font-size="7" fill="#64748b" text-anchor="start" font-weight="400">32</text>
+<text x="840" y="383" font-size="8" fill="#0f172a" text-anchor="middle" font-weight="400">SWCLK</text>
+<text x="840" y="433" font-size="9.5" fill="#7c3aed" text-anchor="middle" font-weight="700">SWCLK</text>
+<rect x="1110" y="86" width="340" height="260" rx="6" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="1122" y="108" font-size="13" fill="#0f172a" text-anchor="start" font-weight="700">③ SWD 烧录口 J1（1×4 排针 2.54mm）</text>
+<rect x="1215" y="132" width="110" height="140" rx="4" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+<text x="1270.0" y="124" font-size="11" fill="#0f172a" text-anchor="middle" font-weight="700">J1</text>
+<line x1="1215" y1="154" x2="1179" y2="154" stroke="#1e293b" stroke-width="1.6"/>
+<text x="1211" y="151" font-size="7" fill="#64748b" text-anchor="end" font-weight="400">1</text>
+<text x="1223" y="157" font-size="8.5" fill="#0f172a" text-anchor="start" font-weight="400">VCC</text>
+<text x="1175" y="157" font-size="9" fill="#dc2626" text-anchor="end" font-weight="700">VCC</text>
+<line x1="1215" y1="187" x2="1179" y2="187" stroke="#1e293b" stroke-width="1.6"/>
+<text x="1211" y="184" font-size="7" fill="#64748b" text-anchor="end" font-weight="400">2</text>
+<text x="1223" y="190" font-size="8.5" fill="#0f172a" text-anchor="start" font-weight="400">SWDIO</text>
+<text x="1175" y="190" font-size="9" fill="#7c3aed" text-anchor="end" font-weight="700">SWDIO</text>
+<line x1="1215" y1="220" x2="1179" y2="220" stroke="#1e293b" stroke-width="1.6"/>
+<text x="1211" y="217" font-size="7" fill="#64748b" text-anchor="end" font-weight="400">3</text>
+<text x="1223" y="223" font-size="8.5" fill="#0f172a" text-anchor="start" font-weight="400">SWCLK</text>
+<text x="1175" y="223" font-size="9" fill="#7c3aed" text-anchor="end" font-weight="700">SWCLK</text>
+<line x1="1215" y1="253" x2="1179" y2="253" stroke="#1e293b" stroke-width="1.6"/>
+<text x="1211" y="250" font-size="7" fill="#64748b" text-anchor="end" font-weight="400">4</text>
+<text x="1223" y="256" font-size="8.5" fill="#0f172a" text-anchor="start" font-weight="400">GND</text>
+<text x="1175" y="256" font-size="9" fill="#1e293b" text-anchor="end" font-weight="700">GND</text>
+<text x="1270.0" y="288" font-size="8.5" fill="#64748b" text-anchor="middle" font-weight="400">1 × 4P · 2.54 mm</text>
+<text x="1126" y="302" font-size="8.5" fill="#0f172a" text-anchor="start" font-weight="400">烧录器 3.3V 接 J1（VCC），四线一一对应；</text>
+<text x="1126" y="317" font-size="8.5" fill="#0f172a" text-anchor="start" font-weight="400">同名网络与 U1 相连（SWDIO=pad31、SWCLK=pad32）。</text>
+<rect x="1470" y="86" width="480" height="300" rx="6" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="1482" y="108" font-size="13" fill="#0f172a" text-anchor="start" font-weight="700">④ 物料清单 BOM</text>
+<text x="1486" y="122" font-size="9" fill="#0f172a" text-anchor="start" font-weight="700">位号</text>
+<text x="1556" y="122" font-size="9" fill="#0f172a" text-anchor="start" font-weight="700">规格 / 参数</text>
+<text x="1800" y="122" font-size="9" fill="#0f172a" text-anchor="start" font-weight="700">数量</text>
+<text x="1850" y="122" font-size="9" fill="#0f172a" text-anchor="start" font-weight="700">备注</text>
+<line x1="1482" y1="128" x2="1938" y2="128" stroke="#94a3b8" stroke-width="1"/>
+<text x="1486" y="145" font-size="8.6" fill="#0f172a" text-anchor="start" font-weight="700">U1</text>
+<text x="1556" y="145" font-size="8.6" fill="#0f172a" text-anchor="start" font-weight="400">YJ-14015 / Core51822B 模块</text>
+<text x="1800" y="145" font-size="8.6" fill="#0f172a" text-anchor="start" font-weight="400">1</text>
+<text x="1850" y="145" font-size="8.6" fill="#64748b" text-anchor="start" font-weight="400">2.4G 主控</text>
+<text x="1486" y="164" font-size="8.6" fill="#0f172a" text-anchor="start" font-weight="700">BT1</text>
+<text x="1556" y="164" font-size="8.6" fill="#0f172a" text-anchor="start" font-weight="400">CR2032 3V + 电池座</text>
+<text x="1800" y="164" font-size="8.6" fill="#0f172a" text-anchor="start" font-weight="400">1</text>
+<text x="1850" y="164" font-size="8.6" fill="#64748b" text-anchor="start" font-weight="400">键盘端供电</text>
+<text x="1486" y="183" font-size="8.6" fill="#0f172a" text-anchor="start" font-weight="700">SW1</text>
+<text x="1556" y="183" font-size="8.6" fill="#0f172a" text-anchor="start" font-weight="400">拨动 / 滑动开关</text>
+<text x="1800" y="183" font-size="8.6" fill="#0f172a" text-anchor="start" font-weight="400">1</text>
+<text x="1850" y="183" font-size="8.6" fill="#64748b" text-anchor="start" font-weight="400">串电池正极，可省</text>
+<text x="1486" y="202" font-size="8.6" fill="#0f172a" text-anchor="start" font-weight="700">C1</text>
+<text x="1556" y="202" font-size="8.6" fill="#0f172a" text-anchor="start" font-weight="400">100nF 0603</text>
+<text x="1800" y="202" font-size="8.6" fill="#0f172a" text-anchor="start" font-weight="400">1</text>
+<text x="1850" y="202" font-size="8.6" fill="#64748b" text-anchor="start" font-weight="400">VCC–GND 去耦</text>
+<text x="1486" y="221" font-size="8.6" fill="#0f172a" text-anchor="start" font-weight="700">C2</text>
+<text x="1556" y="221" font-size="8.6" fill="#0f172a" text-anchor="start" font-weight="400">1µF 0603</text>
+<text x="1800" y="221" font-size="8.6" fill="#0f172a" text-anchor="start" font-weight="400">1</text>
+<text x="1850" y="221" font-size="8.6" fill="#64748b" text-anchor="start" font-weight="400">可选，靠近模块</text>
+<text x="1486" y="240" font-size="8.6" fill="#0f172a" text-anchor="start" font-weight="700">J1</text>
+<text x="1556" y="240" font-size="8.6" fill="#0f172a" text-anchor="start" font-weight="400">1×4 排针 2.54mm</text>
+<text x="1800" y="240" font-size="8.6" fill="#0f172a" text-anchor="start" font-weight="400">1</text>
+<text x="1850" y="240" font-size="8.6" fill="#64748b" text-anchor="start" font-weight="400">SWD 烧录</text>
+<text x="1486" y="259" font-size="8.6" fill="#0f172a" text-anchor="start" font-weight="700">K1–K70</text>
+<text x="1556" y="259" font-size="8.6" fill="#0f172a" text-anchor="start" font-weight="400">机械轴 + 焊盘/热插拔座</text>
+<text x="1800" y="259" font-size="8.6" fill="#0f172a" text-anchor="start" font-weight="400">70</text>
+<text x="1850" y="259" font-size="8.6" fill="#64748b" text-anchor="start" font-weight="400">K55 可不焊</text>
+<text x="1486" y="278" font-size="8.6" fill="#0f172a" text-anchor="start" font-weight="700">D1–D70</text>
+<text x="1556" y="278" font-size="8.6" fill="#0f172a" text-anchor="start" font-weight="400">1N4148 直插 / 贴片</text>
+<text x="1800" y="278" font-size="8.6" fill="#0f172a" text-anchor="start" font-weight="400">70</text>
+<text x="1850" y="278" font-size="8.6" fill="#64748b" text-anchor="start" font-weight="400">防鬼键，不可省</text>
+<text x="1486" y="297" font-size="8.6" fill="#0f172a" text-anchor="start" font-weight="700">—</text>
+<text x="1556" y="297" font-size="8.6" fill="#0f172a" text-anchor="start" font-weight="400">导线 / 焊锡 / 电池弹片</text>
+<text x="1800" y="297" font-size="8.6" fill="#0f172a" text-anchor="start" font-weight="400">—</text>
+<text x="1850" y="297" font-size="8.6" fill="#64748b" text-anchor="start" font-weight="400">—</text>
+<text x="64" y="480" font-size="13" fill="#0f172a" text-anchor="start" font-weight="700">⑤ 按键矩阵 K1–K70 / D1–D70（5 行 × 14 列，共 70 键；每键：列网络 → 开关 → 1N4148 → 行网络）</text>
+<text x="1812" y="480" font-size="9.5" fill="#64748b" text-anchor="end" font-weight="400">蓝 = 列网络 Cxx（U1 输出）    绿 = 行网络 Rxx（U1 下拉输入）    红 = 1N4148（A→K）</text>
+<rect x="188" y="494" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="196" y="511" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">ESC</text>
+<text x="297" y="510.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K1·D1</text>
+<text x="195" y="545.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C01</text>
+<line x1="217" y1="542" x2="228" y2="542" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="228" y1="542" x2="243" y2="542" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="243" y1="542" x2="254" y2="542" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="267" y1="542" x2="280" y2="542" stroke="#16a34a" stroke-width="1.6"/>
+<text x="282" y="545.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R01</text>
+<circle cx="228" cy="542" r="2.3" fill="#0f766e"/>
+<circle cx="243" cy="542" r="2.3" fill="#0f766e"/>
+<line x1="228" y1="542" x2="241" y2="534" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="254,536.5 254,547.5 266,542" fill="#dc2626"/>
+<line x1="267" y1="536.5" x2="267" y2="547.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="246" y="568" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="304" y="494" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="312" y="511" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">1</text>
+<text x="413" y="510.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K2·D2</text>
+<text x="311" y="545.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C02</text>
+<line x1="333" y1="542" x2="344" y2="542" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="344" y1="542" x2="359" y2="542" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="359" y1="542" x2="370" y2="542" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="383" y1="542" x2="396" y2="542" stroke="#16a34a" stroke-width="1.6"/>
+<text x="398" y="545.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R01</text>
+<circle cx="344" cy="542" r="2.3" fill="#0f766e"/>
+<circle cx="359" cy="542" r="2.3" fill="#0f766e"/>
+<line x1="344" y1="542" x2="357" y2="534" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="370,536.5 370,547.5 382,542" fill="#dc2626"/>
+<line x1="383" y1="536.5" x2="383" y2="547.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="362" y="568" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="420" y="494" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="428" y="511" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">2</text>
+<text x="529" y="510.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K3·D3</text>
+<text x="427" y="545.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C03</text>
+<line x1="449" y1="542" x2="460" y2="542" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="460" y1="542" x2="475" y2="542" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="475" y1="542" x2="486" y2="542" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="499" y1="542" x2="512" y2="542" stroke="#16a34a" stroke-width="1.6"/>
+<text x="514" y="545.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R01</text>
+<circle cx="460" cy="542" r="2.3" fill="#0f766e"/>
+<circle cx="475" cy="542" r="2.3" fill="#0f766e"/>
+<line x1="460" y1="542" x2="473" y2="534" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="486,536.5 486,547.5 498,542" fill="#dc2626"/>
+<line x1="499" y1="536.5" x2="499" y2="547.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="478" y="568" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="536" y="494" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="544" y="511" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">3</text>
+<text x="645" y="510.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K4·D4</text>
+<text x="543" y="545.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C04</text>
+<line x1="565" y1="542" x2="576" y2="542" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="576" y1="542" x2="591" y2="542" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="591" y1="542" x2="602" y2="542" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="615" y1="542" x2="628" y2="542" stroke="#16a34a" stroke-width="1.6"/>
+<text x="630" y="545.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R01</text>
+<circle cx="576" cy="542" r="2.3" fill="#0f766e"/>
+<circle cx="591" cy="542" r="2.3" fill="#0f766e"/>
+<line x1="576" y1="542" x2="589" y2="534" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="602,536.5 602,547.5 614,542" fill="#dc2626"/>
+<line x1="615" y1="536.5" x2="615" y2="547.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="594" y="568" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="652" y="494" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="660" y="511" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">4</text>
+<text x="761" y="510.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K5·D5</text>
+<text x="659" y="545.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C05</text>
+<line x1="681" y1="542" x2="692" y2="542" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="692" y1="542" x2="707" y2="542" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="707" y1="542" x2="718" y2="542" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="731" y1="542" x2="744" y2="542" stroke="#16a34a" stroke-width="1.6"/>
+<text x="746" y="545.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R01</text>
+<circle cx="692" cy="542" r="2.3" fill="#0f766e"/>
+<circle cx="707" cy="542" r="2.3" fill="#0f766e"/>
+<line x1="692" y1="542" x2="705" y2="534" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="718,536.5 718,547.5 730,542" fill="#dc2626"/>
+<line x1="731" y1="536.5" x2="731" y2="547.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="710" y="568" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="768" y="494" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="776" y="511" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">5</text>
+<text x="877" y="510.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K6·D6</text>
+<text x="775" y="545.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C06</text>
+<line x1="797" y1="542" x2="808" y2="542" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="808" y1="542" x2="823" y2="542" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="823" y1="542" x2="834" y2="542" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="847" y1="542" x2="860" y2="542" stroke="#16a34a" stroke-width="1.6"/>
+<text x="862" y="545.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R01</text>
+<circle cx="808" cy="542" r="2.3" fill="#0f766e"/>
+<circle cx="823" cy="542" r="2.3" fill="#0f766e"/>
+<line x1="808" y1="542" x2="821" y2="534" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="834,536.5 834,547.5 846,542" fill="#dc2626"/>
+<line x1="847" y1="536.5" x2="847" y2="547.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="826" y="568" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="884" y="494" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="892" y="511" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">6</text>
+<text x="993" y="510.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K7·D7</text>
+<text x="891" y="545.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C07</text>
+<line x1="913" y1="542" x2="924" y2="542" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="924" y1="542" x2="939" y2="542" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="939" y1="542" x2="950" y2="542" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="963" y1="542" x2="976" y2="542" stroke="#16a34a" stroke-width="1.6"/>
+<text x="978" y="545.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R01</text>
+<circle cx="924" cy="542" r="2.3" fill="#0f766e"/>
+<circle cx="939" cy="542" r="2.3" fill="#0f766e"/>
+<line x1="924" y1="542" x2="937" y2="534" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="950,536.5 950,547.5 962,542" fill="#dc2626"/>
+<line x1="963" y1="536.5" x2="963" y2="547.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="942" y="568" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="1000" y="494" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="1008" y="511" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">7</text>
+<text x="1109" y="510.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K8·D8</text>
+<text x="1007" y="545.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C08</text>
+<line x1="1029" y1="542" x2="1040" y2="542" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="1040" y1="542" x2="1055" y2="542" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1055" y1="542" x2="1066" y2="542" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1079" y1="542" x2="1092" y2="542" stroke="#16a34a" stroke-width="1.6"/>
+<text x="1094" y="545.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R01</text>
+<circle cx="1040" cy="542" r="2.3" fill="#0f766e"/>
+<circle cx="1055" cy="542" r="2.3" fill="#0f766e"/>
+<line x1="1040" y1="542" x2="1053" y2="534" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="1066,536.5 1066,547.5 1078,542" fill="#dc2626"/>
+<line x1="1079" y1="536.5" x2="1079" y2="547.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="1058" y="568" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="1116" y="494" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="1124" y="511" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">8</text>
+<text x="1225" y="510.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K9·D9</text>
+<text x="1123" y="545.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C09</text>
+<line x1="1145" y1="542" x2="1156" y2="542" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="1156" y1="542" x2="1171" y2="542" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1171" y1="542" x2="1182" y2="542" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1195" y1="542" x2="1208" y2="542" stroke="#16a34a" stroke-width="1.6"/>
+<text x="1210" y="545.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R01</text>
+<circle cx="1156" cy="542" r="2.3" fill="#0f766e"/>
+<circle cx="1171" cy="542" r="2.3" fill="#0f766e"/>
+<line x1="1156" y1="542" x2="1169" y2="534" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="1182,536.5 1182,547.5 1194,542" fill="#dc2626"/>
+<line x1="1195" y1="536.5" x2="1195" y2="547.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="1174" y="568" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="1232" y="494" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="1240" y="511" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">9</text>
+<text x="1341" y="510.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K10·D10</text>
+<text x="1239" y="545.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C10</text>
+<line x1="1261" y1="542" x2="1272" y2="542" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="1272" y1="542" x2="1287" y2="542" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1287" y1="542" x2="1298" y2="542" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1311" y1="542" x2="1324" y2="542" stroke="#16a34a" stroke-width="1.6"/>
+<text x="1326" y="545.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R01</text>
+<circle cx="1272" cy="542" r="2.3" fill="#0f766e"/>
+<circle cx="1287" cy="542" r="2.3" fill="#0f766e"/>
+<line x1="1272" y1="542" x2="1285" y2="534" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="1298,536.5 1298,547.5 1310,542" fill="#dc2626"/>
+<line x1="1311" y1="536.5" x2="1311" y2="547.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="1290" y="568" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="1348" y="494" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="1356" y="511" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">0</text>
+<text x="1457" y="510.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K11·D11</text>
+<text x="1355" y="545.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C11</text>
+<line x1="1377" y1="542" x2="1388" y2="542" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="1388" y1="542" x2="1403" y2="542" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1403" y1="542" x2="1414" y2="542" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1427" y1="542" x2="1440" y2="542" stroke="#16a34a" stroke-width="1.6"/>
+<text x="1442" y="545.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R01</text>
+<circle cx="1388" cy="542" r="2.3" fill="#0f766e"/>
+<circle cx="1403" cy="542" r="2.3" fill="#0f766e"/>
+<line x1="1388" y1="542" x2="1401" y2="534" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="1414,536.5 1414,547.5 1426,542" fill="#dc2626"/>
+<line x1="1427" y1="536.5" x2="1427" y2="547.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="1406" y="568" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="1464" y="494" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="1472" y="511" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">-</text>
+<text x="1573" y="510.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K12·D12</text>
+<text x="1471" y="545.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C12</text>
+<line x1="1493" y1="542" x2="1504" y2="542" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="1504" y1="542" x2="1519" y2="542" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1519" y1="542" x2="1530" y2="542" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1543" y1="542" x2="1556" y2="542" stroke="#16a34a" stroke-width="1.6"/>
+<text x="1558" y="545.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R01</text>
+<circle cx="1504" cy="542" r="2.3" fill="#0f766e"/>
+<circle cx="1519" cy="542" r="2.3" fill="#0f766e"/>
+<line x1="1504" y1="542" x2="1517" y2="534" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="1530,536.5 1530,547.5 1542,542" fill="#dc2626"/>
+<line x1="1543" y1="536.5" x2="1543" y2="547.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="1522" y="568" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="1580" y="494" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="1588" y="511" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">=</text>
+<text x="1689" y="510.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K13·D13</text>
+<text x="1587" y="545.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C13</text>
+<line x1="1609" y1="542" x2="1620" y2="542" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="1620" y1="542" x2="1635" y2="542" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1635" y1="542" x2="1646" y2="542" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1659" y1="542" x2="1672" y2="542" stroke="#16a34a" stroke-width="1.6"/>
+<text x="1674" y="545.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R01</text>
+<circle cx="1620" cy="542" r="2.3" fill="#0f766e"/>
+<circle cx="1635" cy="542" r="2.3" fill="#0f766e"/>
+<line x1="1620" y1="542" x2="1633" y2="534" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="1646,536.5 1646,547.5 1658,542" fill="#dc2626"/>
+<line x1="1659" y1="536.5" x2="1659" y2="547.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="1638" y="568" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="1696" y="494" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="1704" y="511" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">BSPC</text>
+<text x="1805" y="510.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K14·D14</text>
+<text x="1703" y="545.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C14</text>
+<line x1="1725" y1="542" x2="1736" y2="542" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="1736" y1="542" x2="1751" y2="542" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1751" y1="542" x2="1762" y2="542" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1775" y1="542" x2="1788" y2="542" stroke="#16a34a" stroke-width="1.6"/>
+<text x="1790" y="545.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R01</text>
+<circle cx="1736" cy="542" r="2.3" fill="#0f766e"/>
+<circle cx="1751" cy="542" r="2.3" fill="#0f766e"/>
+<line x1="1736" y1="542" x2="1749" y2="534" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="1762,536.5 1762,547.5 1774,542" fill="#dc2626"/>
+<line x1="1775" y1="536.5" x2="1775" y2="547.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="1754" y="568" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="188" y="586" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="196" y="603" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">TAB</text>
+<text x="297" y="602.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K15·D15</text>
+<text x="195" y="637.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C01</text>
+<line x1="217" y1="634" x2="228" y2="634" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="228" y1="634" x2="243" y2="634" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="243" y1="634" x2="254" y2="634" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="267" y1="634" x2="280" y2="634" stroke="#16a34a" stroke-width="1.6"/>
+<text x="282" y="637.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R02</text>
+<circle cx="228" cy="634" r="2.3" fill="#0f766e"/>
+<circle cx="243" cy="634" r="2.3" fill="#0f766e"/>
+<line x1="228" y1="634" x2="241" y2="626" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="254,628.5 254,639.5 266,634" fill="#dc2626"/>
+<line x1="267" y1="628.5" x2="267" y2="639.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="246" y="660" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="304" y="586" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="312" y="603" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">Q</text>
+<text x="413" y="602.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K16·D16</text>
+<text x="311" y="637.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C02</text>
+<line x1="333" y1="634" x2="344" y2="634" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="344" y1="634" x2="359" y2="634" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="359" y1="634" x2="370" y2="634" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="383" y1="634" x2="396" y2="634" stroke="#16a34a" stroke-width="1.6"/>
+<text x="398" y="637.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R02</text>
+<circle cx="344" cy="634" r="2.3" fill="#0f766e"/>
+<circle cx="359" cy="634" r="2.3" fill="#0f766e"/>
+<line x1="344" y1="634" x2="357" y2="626" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="370,628.5 370,639.5 382,634" fill="#dc2626"/>
+<line x1="383" y1="628.5" x2="383" y2="639.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="362" y="660" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="420" y="586" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="428" y="603" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">W</text>
+<text x="529" y="602.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K17·D17</text>
+<text x="427" y="637.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C03</text>
+<line x1="449" y1="634" x2="460" y2="634" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="460" y1="634" x2="475" y2="634" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="475" y1="634" x2="486" y2="634" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="499" y1="634" x2="512" y2="634" stroke="#16a34a" stroke-width="1.6"/>
+<text x="514" y="637.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R02</text>
+<circle cx="460" cy="634" r="2.3" fill="#0f766e"/>
+<circle cx="475" cy="634" r="2.3" fill="#0f766e"/>
+<line x1="460" y1="634" x2="473" y2="626" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="486,628.5 486,639.5 498,634" fill="#dc2626"/>
+<line x1="499" y1="628.5" x2="499" y2="639.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="478" y="660" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="536" y="586" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="544" y="603" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">E</text>
+<text x="645" y="602.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K18·D18</text>
+<text x="543" y="637.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C04</text>
+<line x1="565" y1="634" x2="576" y2="634" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="576" y1="634" x2="591" y2="634" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="591" y1="634" x2="602" y2="634" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="615" y1="634" x2="628" y2="634" stroke="#16a34a" stroke-width="1.6"/>
+<text x="630" y="637.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R02</text>
+<circle cx="576" cy="634" r="2.3" fill="#0f766e"/>
+<circle cx="591" cy="634" r="2.3" fill="#0f766e"/>
+<line x1="576" y1="634" x2="589" y2="626" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="602,628.5 602,639.5 614,634" fill="#dc2626"/>
+<line x1="615" y1="628.5" x2="615" y2="639.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="594" y="660" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="652" y="586" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="660" y="603" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">R</text>
+<text x="761" y="602.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K19·D19</text>
+<text x="659" y="637.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C05</text>
+<line x1="681" y1="634" x2="692" y2="634" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="692" y1="634" x2="707" y2="634" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="707" y1="634" x2="718" y2="634" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="731" y1="634" x2="744" y2="634" stroke="#16a34a" stroke-width="1.6"/>
+<text x="746" y="637.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R02</text>
+<circle cx="692" cy="634" r="2.3" fill="#0f766e"/>
+<circle cx="707" cy="634" r="2.3" fill="#0f766e"/>
+<line x1="692" y1="634" x2="705" y2="626" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="718,628.5 718,639.5 730,634" fill="#dc2626"/>
+<line x1="731" y1="628.5" x2="731" y2="639.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="710" y="660" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="768" y="586" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="776" y="603" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">T</text>
+<text x="877" y="602.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K20·D20</text>
+<text x="775" y="637.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C06</text>
+<line x1="797" y1="634" x2="808" y2="634" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="808" y1="634" x2="823" y2="634" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="823" y1="634" x2="834" y2="634" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="847" y1="634" x2="860" y2="634" stroke="#16a34a" stroke-width="1.6"/>
+<text x="862" y="637.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R02</text>
+<circle cx="808" cy="634" r="2.3" fill="#0f766e"/>
+<circle cx="823" cy="634" r="2.3" fill="#0f766e"/>
+<line x1="808" y1="634" x2="821" y2="626" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="834,628.5 834,639.5 846,634" fill="#dc2626"/>
+<line x1="847" y1="628.5" x2="847" y2="639.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="826" y="660" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="884" y="586" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="892" y="603" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">Y</text>
+<text x="993" y="602.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K21·D21</text>
+<text x="891" y="637.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C07</text>
+<line x1="913" y1="634" x2="924" y2="634" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="924" y1="634" x2="939" y2="634" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="939" y1="634" x2="950" y2="634" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="963" y1="634" x2="976" y2="634" stroke="#16a34a" stroke-width="1.6"/>
+<text x="978" y="637.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R02</text>
+<circle cx="924" cy="634" r="2.3" fill="#0f766e"/>
+<circle cx="939" cy="634" r="2.3" fill="#0f766e"/>
+<line x1="924" y1="634" x2="937" y2="626" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="950,628.5 950,639.5 962,634" fill="#dc2626"/>
+<line x1="963" y1="628.5" x2="963" y2="639.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="942" y="660" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="1000" y="586" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="1008" y="603" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">U</text>
+<text x="1109" y="602.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K22·D22</text>
+<text x="1007" y="637.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C08</text>
+<line x1="1029" y1="634" x2="1040" y2="634" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="1040" y1="634" x2="1055" y2="634" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1055" y1="634" x2="1066" y2="634" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1079" y1="634" x2="1092" y2="634" stroke="#16a34a" stroke-width="1.6"/>
+<text x="1094" y="637.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R02</text>
+<circle cx="1040" cy="634" r="2.3" fill="#0f766e"/>
+<circle cx="1055" cy="634" r="2.3" fill="#0f766e"/>
+<line x1="1040" y1="634" x2="1053" y2="626" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="1066,628.5 1066,639.5 1078,634" fill="#dc2626"/>
+<line x1="1079" y1="628.5" x2="1079" y2="639.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="1058" y="660" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="1116" y="586" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="1124" y="603" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">I</text>
+<text x="1225" y="602.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K23·D23</text>
+<text x="1123" y="637.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C09</text>
+<line x1="1145" y1="634" x2="1156" y2="634" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="1156" y1="634" x2="1171" y2="634" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1171" y1="634" x2="1182" y2="634" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1195" y1="634" x2="1208" y2="634" stroke="#16a34a" stroke-width="1.6"/>
+<text x="1210" y="637.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R02</text>
+<circle cx="1156" cy="634" r="2.3" fill="#0f766e"/>
+<circle cx="1171" cy="634" r="2.3" fill="#0f766e"/>
+<line x1="1156" y1="634" x2="1169" y2="626" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="1182,628.5 1182,639.5 1194,634" fill="#dc2626"/>
+<line x1="1195" y1="628.5" x2="1195" y2="639.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="1174" y="660" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="1232" y="586" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="1240" y="603" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">O</text>
+<text x="1341" y="602.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K24·D24</text>
+<text x="1239" y="637.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C10</text>
+<line x1="1261" y1="634" x2="1272" y2="634" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="1272" y1="634" x2="1287" y2="634" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1287" y1="634" x2="1298" y2="634" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1311" y1="634" x2="1324" y2="634" stroke="#16a34a" stroke-width="1.6"/>
+<text x="1326" y="637.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R02</text>
+<circle cx="1272" cy="634" r="2.3" fill="#0f766e"/>
+<circle cx="1287" cy="634" r="2.3" fill="#0f766e"/>
+<line x1="1272" y1="634" x2="1285" y2="626" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="1298,628.5 1298,639.5 1310,634" fill="#dc2626"/>
+<line x1="1311" y1="628.5" x2="1311" y2="639.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="1290" y="660" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="1348" y="586" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="1356" y="603" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">P</text>
+<text x="1457" y="602.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K25·D25</text>
+<text x="1355" y="637.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C11</text>
+<line x1="1377" y1="634" x2="1388" y2="634" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="1388" y1="634" x2="1403" y2="634" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1403" y1="634" x2="1414" y2="634" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1427" y1="634" x2="1440" y2="634" stroke="#16a34a" stroke-width="1.6"/>
+<text x="1442" y="637.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R02</text>
+<circle cx="1388" cy="634" r="2.3" fill="#0f766e"/>
+<circle cx="1403" cy="634" r="2.3" fill="#0f766e"/>
+<line x1="1388" y1="634" x2="1401" y2="626" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="1414,628.5 1414,639.5 1426,634" fill="#dc2626"/>
+<line x1="1427" y1="628.5" x2="1427" y2="639.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="1406" y="660" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="1464" y="586" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="1472" y="603" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">[</text>
+<text x="1573" y="602.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K26·D26</text>
+<text x="1471" y="637.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C12</text>
+<line x1="1493" y1="634" x2="1504" y2="634" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="1504" y1="634" x2="1519" y2="634" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1519" y1="634" x2="1530" y2="634" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1543" y1="634" x2="1556" y2="634" stroke="#16a34a" stroke-width="1.6"/>
+<text x="1558" y="637.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R02</text>
+<circle cx="1504" cy="634" r="2.3" fill="#0f766e"/>
+<circle cx="1519" cy="634" r="2.3" fill="#0f766e"/>
+<line x1="1504" y1="634" x2="1517" y2="626" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="1530,628.5 1530,639.5 1542,634" fill="#dc2626"/>
+<line x1="1543" y1="628.5" x2="1543" y2="639.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="1522" y="660" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="1580" y="586" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="1588" y="603" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">]</text>
+<text x="1689" y="602.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K27·D27</text>
+<text x="1587" y="637.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C13</text>
+<line x1="1609" y1="634" x2="1620" y2="634" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="1620" y1="634" x2="1635" y2="634" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1635" y1="634" x2="1646" y2="634" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1659" y1="634" x2="1672" y2="634" stroke="#16a34a" stroke-width="1.6"/>
+<text x="1674" y="637.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R02</text>
+<circle cx="1620" cy="634" r="2.3" fill="#0f766e"/>
+<circle cx="1635" cy="634" r="2.3" fill="#0f766e"/>
+<line x1="1620" y1="634" x2="1633" y2="626" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="1646,628.5 1646,639.5 1658,634" fill="#dc2626"/>
+<line x1="1659" y1="628.5" x2="1659" y2="639.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="1638" y="660" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="1696" y="586" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="1704" y="603" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">\</text>
+<text x="1805" y="602.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K28·D28</text>
+<text x="1703" y="637.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C14</text>
+<line x1="1725" y1="634" x2="1736" y2="634" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="1736" y1="634" x2="1751" y2="634" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1751" y1="634" x2="1762" y2="634" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1775" y1="634" x2="1788" y2="634" stroke="#16a34a" stroke-width="1.6"/>
+<text x="1790" y="637.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R02</text>
+<circle cx="1736" cy="634" r="2.3" fill="#0f766e"/>
+<circle cx="1751" cy="634" r="2.3" fill="#0f766e"/>
+<line x1="1736" y1="634" x2="1749" y2="626" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="1762,628.5 1762,639.5 1774,634" fill="#dc2626"/>
+<line x1="1775" y1="628.5" x2="1775" y2="639.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="1754" y="660" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="188" y="678" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="196" y="695" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">CAPS</text>
+<text x="297" y="694.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K29·D29</text>
+<text x="195" y="729.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C01</text>
+<line x1="217" y1="726" x2="228" y2="726" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="228" y1="726" x2="243" y2="726" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="243" y1="726" x2="254" y2="726" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="267" y1="726" x2="280" y2="726" stroke="#16a34a" stroke-width="1.6"/>
+<text x="282" y="729.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R03</text>
+<circle cx="228" cy="726" r="2.3" fill="#0f766e"/>
+<circle cx="243" cy="726" r="2.3" fill="#0f766e"/>
+<line x1="228" y1="726" x2="241" y2="718" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="254,720.5 254,731.5 266,726" fill="#dc2626"/>
+<line x1="267" y1="720.5" x2="267" y2="731.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="246" y="752" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="304" y="678" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="312" y="695" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">A</text>
+<text x="413" y="694.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K30·D30</text>
+<text x="311" y="729.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C02</text>
+<line x1="333" y1="726" x2="344" y2="726" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="344" y1="726" x2="359" y2="726" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="359" y1="726" x2="370" y2="726" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="383" y1="726" x2="396" y2="726" stroke="#16a34a" stroke-width="1.6"/>
+<text x="398" y="729.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R03</text>
+<circle cx="344" cy="726" r="2.3" fill="#0f766e"/>
+<circle cx="359" cy="726" r="2.3" fill="#0f766e"/>
+<line x1="344" y1="726" x2="357" y2="718" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="370,720.5 370,731.5 382,726" fill="#dc2626"/>
+<line x1="383" y1="720.5" x2="383" y2="731.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="362" y="752" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="420" y="678" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="428" y="695" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">S</text>
+<text x="529" y="694.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K31·D31</text>
+<text x="427" y="729.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C03</text>
+<line x1="449" y1="726" x2="460" y2="726" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="460" y1="726" x2="475" y2="726" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="475" y1="726" x2="486" y2="726" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="499" y1="726" x2="512" y2="726" stroke="#16a34a" stroke-width="1.6"/>
+<text x="514" y="729.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R03</text>
+<circle cx="460" cy="726" r="2.3" fill="#0f766e"/>
+<circle cx="475" cy="726" r="2.3" fill="#0f766e"/>
+<line x1="460" y1="726" x2="473" y2="718" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="486,720.5 486,731.5 498,726" fill="#dc2626"/>
+<line x1="499" y1="720.5" x2="499" y2="731.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="478" y="752" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="536" y="678" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="544" y="695" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">D</text>
+<text x="645" y="694.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K32·D32</text>
+<text x="543" y="729.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C04</text>
+<line x1="565" y1="726" x2="576" y2="726" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="576" y1="726" x2="591" y2="726" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="591" y1="726" x2="602" y2="726" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="615" y1="726" x2="628" y2="726" stroke="#16a34a" stroke-width="1.6"/>
+<text x="630" y="729.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R03</text>
+<circle cx="576" cy="726" r="2.3" fill="#0f766e"/>
+<circle cx="591" cy="726" r="2.3" fill="#0f766e"/>
+<line x1="576" y1="726" x2="589" y2="718" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="602,720.5 602,731.5 614,726" fill="#dc2626"/>
+<line x1="615" y1="720.5" x2="615" y2="731.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="594" y="752" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="652" y="678" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="660" y="695" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">F</text>
+<text x="761" y="694.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K33·D33</text>
+<text x="659" y="729.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C05</text>
+<line x1="681" y1="726" x2="692" y2="726" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="692" y1="726" x2="707" y2="726" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="707" y1="726" x2="718" y2="726" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="731" y1="726" x2="744" y2="726" stroke="#16a34a" stroke-width="1.6"/>
+<text x="746" y="729.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R03</text>
+<circle cx="692" cy="726" r="2.3" fill="#0f766e"/>
+<circle cx="707" cy="726" r="2.3" fill="#0f766e"/>
+<line x1="692" y1="726" x2="705" y2="718" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="718,720.5 718,731.5 730,726" fill="#dc2626"/>
+<line x1="731" y1="720.5" x2="731" y2="731.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="710" y="752" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="768" y="678" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="776" y="695" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">G</text>
+<text x="877" y="694.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K34·D34</text>
+<text x="775" y="729.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C06</text>
+<line x1="797" y1="726" x2="808" y2="726" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="808" y1="726" x2="823" y2="726" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="823" y1="726" x2="834" y2="726" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="847" y1="726" x2="860" y2="726" stroke="#16a34a" stroke-width="1.6"/>
+<text x="862" y="729.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R03</text>
+<circle cx="808" cy="726" r="2.3" fill="#0f766e"/>
+<circle cx="823" cy="726" r="2.3" fill="#0f766e"/>
+<line x1="808" y1="726" x2="821" y2="718" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="834,720.5 834,731.5 846,726" fill="#dc2626"/>
+<line x1="847" y1="720.5" x2="847" y2="731.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="826" y="752" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="884" y="678" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="892" y="695" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">H</text>
+<text x="993" y="694.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K35·D35</text>
+<text x="891" y="729.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C07</text>
+<line x1="913" y1="726" x2="924" y2="726" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="924" y1="726" x2="939" y2="726" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="939" y1="726" x2="950" y2="726" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="963" y1="726" x2="976" y2="726" stroke="#16a34a" stroke-width="1.6"/>
+<text x="978" y="729.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R03</text>
+<circle cx="924" cy="726" r="2.3" fill="#0f766e"/>
+<circle cx="939" cy="726" r="2.3" fill="#0f766e"/>
+<line x1="924" y1="726" x2="937" y2="718" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="950,720.5 950,731.5 962,726" fill="#dc2626"/>
+<line x1="963" y1="720.5" x2="963" y2="731.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="942" y="752" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="1000" y="678" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="1008" y="695" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">J</text>
+<text x="1109" y="694.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K36·D36</text>
+<text x="1007" y="729.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C08</text>
+<line x1="1029" y1="726" x2="1040" y2="726" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="1040" y1="726" x2="1055" y2="726" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1055" y1="726" x2="1066" y2="726" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1079" y1="726" x2="1092" y2="726" stroke="#16a34a" stroke-width="1.6"/>
+<text x="1094" y="729.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R03</text>
+<circle cx="1040" cy="726" r="2.3" fill="#0f766e"/>
+<circle cx="1055" cy="726" r="2.3" fill="#0f766e"/>
+<line x1="1040" y1="726" x2="1053" y2="718" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="1066,720.5 1066,731.5 1078,726" fill="#dc2626"/>
+<line x1="1079" y1="720.5" x2="1079" y2="731.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="1058" y="752" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="1116" y="678" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="1124" y="695" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">K</text>
+<text x="1225" y="694.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K37·D37</text>
+<text x="1123" y="729.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C09</text>
+<line x1="1145" y1="726" x2="1156" y2="726" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="1156" y1="726" x2="1171" y2="726" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1171" y1="726" x2="1182" y2="726" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1195" y1="726" x2="1208" y2="726" stroke="#16a34a" stroke-width="1.6"/>
+<text x="1210" y="729.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R03</text>
+<circle cx="1156" cy="726" r="2.3" fill="#0f766e"/>
+<circle cx="1171" cy="726" r="2.3" fill="#0f766e"/>
+<line x1="1156" y1="726" x2="1169" y2="718" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="1182,720.5 1182,731.5 1194,726" fill="#dc2626"/>
+<line x1="1195" y1="720.5" x2="1195" y2="731.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="1174" y="752" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="1232" y="678" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="1240" y="695" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">L</text>
+<text x="1341" y="694.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K38·D38</text>
+<text x="1239" y="729.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C10</text>
+<line x1="1261" y1="726" x2="1272" y2="726" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="1272" y1="726" x2="1287" y2="726" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1287" y1="726" x2="1298" y2="726" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1311" y1="726" x2="1324" y2="726" stroke="#16a34a" stroke-width="1.6"/>
+<text x="1326" y="729.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R03</text>
+<circle cx="1272" cy="726" r="2.3" fill="#0f766e"/>
+<circle cx="1287" cy="726" r="2.3" fill="#0f766e"/>
+<line x1="1272" y1="726" x2="1285" y2="718" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="1298,720.5 1298,731.5 1310,726" fill="#dc2626"/>
+<line x1="1311" y1="720.5" x2="1311" y2="731.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="1290" y="752" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="1348" y="678" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="1356" y="695" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">;</text>
+<text x="1457" y="694.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K39·D39</text>
+<text x="1355" y="729.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C11</text>
+<line x1="1377" y1="726" x2="1388" y2="726" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="1388" y1="726" x2="1403" y2="726" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1403" y1="726" x2="1414" y2="726" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1427" y1="726" x2="1440" y2="726" stroke="#16a34a" stroke-width="1.6"/>
+<text x="1442" y="729.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R03</text>
+<circle cx="1388" cy="726" r="2.3" fill="#0f766e"/>
+<circle cx="1403" cy="726" r="2.3" fill="#0f766e"/>
+<line x1="1388" y1="726" x2="1401" y2="718" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="1414,720.5 1414,731.5 1426,726" fill="#dc2626"/>
+<line x1="1427" y1="720.5" x2="1427" y2="731.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="1406" y="752" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="1464" y="678" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="1472" y="695" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">'</text>
+<text x="1573" y="694.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K40·D40</text>
+<text x="1471" y="729.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C12</text>
+<line x1="1493" y1="726" x2="1504" y2="726" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="1504" y1="726" x2="1519" y2="726" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1519" y1="726" x2="1530" y2="726" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1543" y1="726" x2="1556" y2="726" stroke="#16a34a" stroke-width="1.6"/>
+<text x="1558" y="729.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R03</text>
+<circle cx="1504" cy="726" r="2.3" fill="#0f766e"/>
+<circle cx="1519" cy="726" r="2.3" fill="#0f766e"/>
+<line x1="1504" y1="726" x2="1517" y2="718" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="1530,720.5 1530,731.5 1542,726" fill="#dc2626"/>
+<line x1="1543" y1="720.5" x2="1543" y2="731.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="1522" y="752" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="1580" y="678" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="1588" y="695" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">ENTER</text>
+<text x="1689" y="694.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K41·D41</text>
+<text x="1587" y="729.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C13</text>
+<line x1="1609" y1="726" x2="1620" y2="726" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="1620" y1="726" x2="1635" y2="726" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1635" y1="726" x2="1646" y2="726" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1659" y1="726" x2="1672" y2="726" stroke="#16a34a" stroke-width="1.6"/>
+<text x="1674" y="729.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R03</text>
+<circle cx="1620" cy="726" r="2.3" fill="#0f766e"/>
+<circle cx="1635" cy="726" r="2.3" fill="#0f766e"/>
+<line x1="1620" y1="726" x2="1633" y2="718" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="1646,720.5 1646,731.5 1658,726" fill="#dc2626"/>
+<line x1="1659" y1="720.5" x2="1659" y2="731.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="1638" y="752" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="1696" y="678" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="1704" y="695" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">DEL</text>
+<text x="1805" y="694.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K42·D42</text>
+<text x="1703" y="729.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C14</text>
+<line x1="1725" y1="726" x2="1736" y2="726" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="1736" y1="726" x2="1751" y2="726" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1751" y1="726" x2="1762" y2="726" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1775" y1="726" x2="1788" y2="726" stroke="#16a34a" stroke-width="1.6"/>
+<text x="1790" y="729.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R03</text>
+<circle cx="1736" cy="726" r="2.3" fill="#0f766e"/>
+<circle cx="1751" cy="726" r="2.3" fill="#0f766e"/>
+<line x1="1736" y1="726" x2="1749" y2="718" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="1762,720.5 1762,731.5 1774,726" fill="#dc2626"/>
+<line x1="1775" y1="720.5" x2="1775" y2="731.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="1754" y="752" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="188" y="770" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="196" y="787" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">SHIFT</text>
+<text x="297" y="786.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K43·D43</text>
+<text x="195" y="821.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C01</text>
+<line x1="217" y1="818" x2="228" y2="818" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="228" y1="818" x2="243" y2="818" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="243" y1="818" x2="254" y2="818" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="267" y1="818" x2="280" y2="818" stroke="#16a34a" stroke-width="1.6"/>
+<text x="282" y="821.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R04</text>
+<circle cx="228" cy="818" r="2.3" fill="#0f766e"/>
+<circle cx="243" cy="818" r="2.3" fill="#0f766e"/>
+<line x1="228" y1="818" x2="241" y2="810" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="254,812.5 254,823.5 266,818" fill="#dc2626"/>
+<line x1="267" y1="812.5" x2="267" y2="823.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="246" y="844" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="304" y="770" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="312" y="787" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">Z</text>
+<text x="413" y="786.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K44·D44</text>
+<text x="311" y="821.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C02</text>
+<line x1="333" y1="818" x2="344" y2="818" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="344" y1="818" x2="359" y2="818" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="359" y1="818" x2="370" y2="818" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="383" y1="818" x2="396" y2="818" stroke="#16a34a" stroke-width="1.6"/>
+<text x="398" y="821.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R04</text>
+<circle cx="344" cy="818" r="2.3" fill="#0f766e"/>
+<circle cx="359" cy="818" r="2.3" fill="#0f766e"/>
+<line x1="344" y1="818" x2="357" y2="810" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="370,812.5 370,823.5 382,818" fill="#dc2626"/>
+<line x1="383" y1="812.5" x2="383" y2="823.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="362" y="844" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="420" y="770" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="428" y="787" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">X</text>
+<text x="529" y="786.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K45·D45</text>
+<text x="427" y="821.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C03</text>
+<line x1="449" y1="818" x2="460" y2="818" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="460" y1="818" x2="475" y2="818" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="475" y1="818" x2="486" y2="818" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="499" y1="818" x2="512" y2="818" stroke="#16a34a" stroke-width="1.6"/>
+<text x="514" y="821.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R04</text>
+<circle cx="460" cy="818" r="2.3" fill="#0f766e"/>
+<circle cx="475" cy="818" r="2.3" fill="#0f766e"/>
+<line x1="460" y1="818" x2="473" y2="810" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="486,812.5 486,823.5 498,818" fill="#dc2626"/>
+<line x1="499" y1="812.5" x2="499" y2="823.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="478" y="844" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="536" y="770" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="544" y="787" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">C</text>
+<text x="645" y="786.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K46·D46</text>
+<text x="543" y="821.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C04</text>
+<line x1="565" y1="818" x2="576" y2="818" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="576" y1="818" x2="591" y2="818" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="591" y1="818" x2="602" y2="818" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="615" y1="818" x2="628" y2="818" stroke="#16a34a" stroke-width="1.6"/>
+<text x="630" y="821.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R04</text>
+<circle cx="576" cy="818" r="2.3" fill="#0f766e"/>
+<circle cx="591" cy="818" r="2.3" fill="#0f766e"/>
+<line x1="576" y1="818" x2="589" y2="810" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="602,812.5 602,823.5 614,818" fill="#dc2626"/>
+<line x1="615" y1="812.5" x2="615" y2="823.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="594" y="844" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="652" y="770" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="660" y="787" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">V</text>
+<text x="761" y="786.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K47·D47</text>
+<text x="659" y="821.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C05</text>
+<line x1="681" y1="818" x2="692" y2="818" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="692" y1="818" x2="707" y2="818" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="707" y1="818" x2="718" y2="818" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="731" y1="818" x2="744" y2="818" stroke="#16a34a" stroke-width="1.6"/>
+<text x="746" y="821.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R04</text>
+<circle cx="692" cy="818" r="2.3" fill="#0f766e"/>
+<circle cx="707" cy="818" r="2.3" fill="#0f766e"/>
+<line x1="692" y1="818" x2="705" y2="810" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="718,812.5 718,823.5 730,818" fill="#dc2626"/>
+<line x1="731" y1="812.5" x2="731" y2="823.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="710" y="844" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="768" y="770" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="776" y="787" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">B</text>
+<text x="877" y="786.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K48·D48</text>
+<text x="775" y="821.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C06</text>
+<line x1="797" y1="818" x2="808" y2="818" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="808" y1="818" x2="823" y2="818" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="823" y1="818" x2="834" y2="818" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="847" y1="818" x2="860" y2="818" stroke="#16a34a" stroke-width="1.6"/>
+<text x="862" y="821.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R04</text>
+<circle cx="808" cy="818" r="2.3" fill="#0f766e"/>
+<circle cx="823" cy="818" r="2.3" fill="#0f766e"/>
+<line x1="808" y1="818" x2="821" y2="810" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="834,812.5 834,823.5 846,818" fill="#dc2626"/>
+<line x1="847" y1="812.5" x2="847" y2="823.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="826" y="844" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="884" y="770" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="892" y="787" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">N</text>
+<text x="993" y="786.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K49·D49</text>
+<text x="891" y="821.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C07</text>
+<line x1="913" y1="818" x2="924" y2="818" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="924" y1="818" x2="939" y2="818" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="939" y1="818" x2="950" y2="818" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="963" y1="818" x2="976" y2="818" stroke="#16a34a" stroke-width="1.6"/>
+<text x="978" y="821.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R04</text>
+<circle cx="924" cy="818" r="2.3" fill="#0f766e"/>
+<circle cx="939" cy="818" r="2.3" fill="#0f766e"/>
+<line x1="924" y1="818" x2="937" y2="810" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="950,812.5 950,823.5 962,818" fill="#dc2626"/>
+<line x1="963" y1="812.5" x2="963" y2="823.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="942" y="844" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="1000" y="770" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="1008" y="787" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">M</text>
+<text x="1109" y="786.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K50·D50</text>
+<text x="1007" y="821.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C08</text>
+<line x1="1029" y1="818" x2="1040" y2="818" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="1040" y1="818" x2="1055" y2="818" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1055" y1="818" x2="1066" y2="818" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1079" y1="818" x2="1092" y2="818" stroke="#16a34a" stroke-width="1.6"/>
+<text x="1094" y="821.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R04</text>
+<circle cx="1040" cy="818" r="2.3" fill="#0f766e"/>
+<circle cx="1055" cy="818" r="2.3" fill="#0f766e"/>
+<line x1="1040" y1="818" x2="1053" y2="810" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="1066,812.5 1066,823.5 1078,818" fill="#dc2626"/>
+<line x1="1079" y1="812.5" x2="1079" y2="823.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="1058" y="844" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="1116" y="770" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="1124" y="787" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">,</text>
+<text x="1225" y="786.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K51·D51</text>
+<text x="1123" y="821.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C09</text>
+<line x1="1145" y1="818" x2="1156" y2="818" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="1156" y1="818" x2="1171" y2="818" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1171" y1="818" x2="1182" y2="818" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1195" y1="818" x2="1208" y2="818" stroke="#16a34a" stroke-width="1.6"/>
+<text x="1210" y="821.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R04</text>
+<circle cx="1156" cy="818" r="2.3" fill="#0f766e"/>
+<circle cx="1171" cy="818" r="2.3" fill="#0f766e"/>
+<line x1="1156" y1="818" x2="1169" y2="810" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="1182,812.5 1182,823.5 1194,818" fill="#dc2626"/>
+<line x1="1195" y1="812.5" x2="1195" y2="823.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="1174" y="844" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="1232" y="770" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="1240" y="787" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">.</text>
+<text x="1341" y="786.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K52·D52</text>
+<text x="1239" y="821.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C10</text>
+<line x1="1261" y1="818" x2="1272" y2="818" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="1272" y1="818" x2="1287" y2="818" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1287" y1="818" x2="1298" y2="818" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1311" y1="818" x2="1324" y2="818" stroke="#16a34a" stroke-width="1.6"/>
+<text x="1326" y="821.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R04</text>
+<circle cx="1272" cy="818" r="2.3" fill="#0f766e"/>
+<circle cx="1287" cy="818" r="2.3" fill="#0f766e"/>
+<line x1="1272" y1="818" x2="1285" y2="810" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="1298,812.5 1298,823.5 1310,818" fill="#dc2626"/>
+<line x1="1311" y1="812.5" x2="1311" y2="823.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="1290" y="844" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="1348" y="770" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="1356" y="787" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">/</text>
+<text x="1457" y="786.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K53·D53</text>
+<text x="1355" y="821.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C11</text>
+<line x1="1377" y1="818" x2="1388" y2="818" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="1388" y1="818" x2="1403" y2="818" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1403" y1="818" x2="1414" y2="818" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1427" y1="818" x2="1440" y2="818" stroke="#16a34a" stroke-width="1.6"/>
+<text x="1442" y="821.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R04</text>
+<circle cx="1388" cy="818" r="2.3" fill="#0f766e"/>
+<circle cx="1403" cy="818" r="2.3" fill="#0f766e"/>
+<line x1="1388" y1="818" x2="1401" y2="810" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="1414,812.5 1414,823.5 1426,818" fill="#dc2626"/>
+<line x1="1427" y1="812.5" x2="1427" y2="823.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="1406" y="844" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="1464" y="770" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="1472" y="787" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">↑</text>
+<text x="1573" y="786.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K54·D54</text>
+<text x="1471" y="821.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C12</text>
+<line x1="1493" y1="818" x2="1504" y2="818" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="1504" y1="818" x2="1519" y2="818" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1519" y1="818" x2="1530" y2="818" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1543" y1="818" x2="1556" y2="818" stroke="#16a34a" stroke-width="1.6"/>
+<text x="1558" y="821.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R04</text>
+<circle cx="1504" cy="818" r="2.3" fill="#0f766e"/>
+<circle cx="1519" cy="818" r="2.3" fill="#0f766e"/>
+<line x1="1504" y1="818" x2="1517" y2="810" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="1530,812.5 1530,823.5 1542,818" fill="#dc2626"/>
+<line x1="1543" y1="812.5" x2="1543" y2="823.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="1522" y="844" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="1580" y="770" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="1588" y="787" font-size="10.5" fill="#64748b" text-anchor="start" font-weight="700">(空)</text>
+<text x="1689" y="786.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K55·D55</text>
+<text x="1587" y="821.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C13</text>
+<line x1="1609" y1="818" x2="1620" y2="818" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="1620" y1="818" x2="1635" y2="818" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1635" y1="818" x2="1646" y2="818" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1659" y1="818" x2="1672" y2="818" stroke="#16a34a" stroke-width="1.6"/>
+<text x="1674" y="821.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R04</text>
+<circle cx="1620" cy="818" r="2.3" fill="#0f766e"/>
+<circle cx="1635" cy="818" r="2.3" fill="#0f766e"/>
+<line x1="1620" y1="818" x2="1633" y2="810" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="1646,812.5 1646,823.5 1658,818" fill="#dc2626"/>
+<line x1="1659" y1="812.5" x2="1659" y2="823.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="1638" y="844" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="1696" y="770" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="1704" y="787" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">PGUP</text>
+<text x="1805" y="786.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K56·D56</text>
+<text x="1703" y="821.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C14</text>
+<line x1="1725" y1="818" x2="1736" y2="818" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="1736" y1="818" x2="1751" y2="818" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1751" y1="818" x2="1762" y2="818" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1775" y1="818" x2="1788" y2="818" stroke="#16a34a" stroke-width="1.6"/>
+<text x="1790" y="821.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R04</text>
+<circle cx="1736" cy="818" r="2.3" fill="#0f766e"/>
+<circle cx="1751" cy="818" r="2.3" fill="#0f766e"/>
+<line x1="1736" y1="818" x2="1749" y2="810" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="1762,812.5 1762,823.5 1774,818" fill="#dc2626"/>
+<line x1="1775" y1="812.5" x2="1775" y2="823.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="1754" y="844" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="188" y="862" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="196" y="879" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">CTRL</text>
+<text x="297" y="878.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K57·D57</text>
+<text x="195" y="913.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C01</text>
+<line x1="217" y1="910" x2="228" y2="910" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="228" y1="910" x2="243" y2="910" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="243" y1="910" x2="254" y2="910" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="267" y1="910" x2="280" y2="910" stroke="#16a34a" stroke-width="1.6"/>
+<text x="282" y="913.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R05</text>
+<circle cx="228" cy="910" r="2.3" fill="#0f766e"/>
+<circle cx="243" cy="910" r="2.3" fill="#0f766e"/>
+<line x1="228" y1="910" x2="241" y2="902" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="254,904.5 254,915.5 266,910" fill="#dc2626"/>
+<line x1="267" y1="904.5" x2="267" y2="915.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="246" y="936" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="304" y="862" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="312" y="879" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">WIN</text>
+<text x="413" y="878.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K58·D58</text>
+<text x="311" y="913.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C02</text>
+<line x1="333" y1="910" x2="344" y2="910" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="344" y1="910" x2="359" y2="910" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="359" y1="910" x2="370" y2="910" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="383" y1="910" x2="396" y2="910" stroke="#16a34a" stroke-width="1.6"/>
+<text x="398" y="913.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R05</text>
+<circle cx="344" cy="910" r="2.3" fill="#0f766e"/>
+<circle cx="359" cy="910" r="2.3" fill="#0f766e"/>
+<line x1="344" y1="910" x2="357" y2="902" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="370,904.5 370,915.5 382,910" fill="#dc2626"/>
+<line x1="383" y1="904.5" x2="383" y2="915.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="362" y="936" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="420" y="862" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="428" y="879" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">ALT</text>
+<text x="529" y="878.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K59·D59</text>
+<text x="427" y="913.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C03</text>
+<line x1="449" y1="910" x2="460" y2="910" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="460" y1="910" x2="475" y2="910" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="475" y1="910" x2="486" y2="910" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="499" y1="910" x2="512" y2="910" stroke="#16a34a" stroke-width="1.6"/>
+<text x="514" y="913.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R05</text>
+<circle cx="460" cy="910" r="2.3" fill="#0f766e"/>
+<circle cx="475" cy="910" r="2.3" fill="#0f766e"/>
+<line x1="460" y1="910" x2="473" y2="902" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="486,904.5 486,915.5 498,910" fill="#dc2626"/>
+<line x1="499" y1="904.5" x2="499" y2="915.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="478" y="936" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="536" y="862" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="544" y="879" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">SPC</text>
+<text x="645" y="878.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K60·D60</text>
+<text x="543" y="913.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C04</text>
+<line x1="565" y1="910" x2="576" y2="910" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="576" y1="910" x2="591" y2="910" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="591" y1="910" x2="602" y2="910" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="615" y1="910" x2="628" y2="910" stroke="#16a34a" stroke-width="1.6"/>
+<text x="630" y="913.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R05</text>
+<circle cx="576" cy="910" r="2.3" fill="#0f766e"/>
+<circle cx="591" cy="910" r="2.3" fill="#0f766e"/>
+<line x1="576" y1="910" x2="589" y2="902" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="602,904.5 602,915.5 614,910" fill="#dc2626"/>
+<line x1="615" y1="904.5" x2="615" y2="915.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="594" y="936" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="652" y="862" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="660" y="879" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">SPC</text>
+<text x="761" y="878.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K61·D61</text>
+<text x="659" y="913.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C05</text>
+<line x1="681" y1="910" x2="692" y2="910" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="692" y1="910" x2="707" y2="910" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="707" y1="910" x2="718" y2="910" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="731" y1="910" x2="744" y2="910" stroke="#16a34a" stroke-width="1.6"/>
+<text x="746" y="913.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R05</text>
+<circle cx="692" cy="910" r="2.3" fill="#0f766e"/>
+<circle cx="707" cy="910" r="2.3" fill="#0f766e"/>
+<line x1="692" y1="910" x2="705" y2="902" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="718,904.5 718,915.5 730,910" fill="#dc2626"/>
+<line x1="731" y1="904.5" x2="731" y2="915.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="710" y="936" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="768" y="862" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="776" y="879" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">SPC</text>
+<text x="877" y="878.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K62·D62</text>
+<text x="775" y="913.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C06</text>
+<line x1="797" y1="910" x2="808" y2="910" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="808" y1="910" x2="823" y2="910" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="823" y1="910" x2="834" y2="910" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="847" y1="910" x2="860" y2="910" stroke="#16a34a" stroke-width="1.6"/>
+<text x="862" y="913.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R05</text>
+<circle cx="808" cy="910" r="2.3" fill="#0f766e"/>
+<circle cx="823" cy="910" r="2.3" fill="#0f766e"/>
+<line x1="808" y1="910" x2="821" y2="902" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="834,904.5 834,915.5 846,910" fill="#dc2626"/>
+<line x1="847" y1="904.5" x2="847" y2="915.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="826" y="936" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="884" y="862" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="892" y="879" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">SPC</text>
+<text x="993" y="878.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K63·D63</text>
+<text x="891" y="913.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C07</text>
+<line x1="913" y1="910" x2="924" y2="910" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="924" y1="910" x2="939" y2="910" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="939" y1="910" x2="950" y2="910" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="963" y1="910" x2="976" y2="910" stroke="#16a34a" stroke-width="1.6"/>
+<text x="978" y="913.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R05</text>
+<circle cx="924" cy="910" r="2.3" fill="#0f766e"/>
+<circle cx="939" cy="910" r="2.3" fill="#0f766e"/>
+<line x1="924" y1="910" x2="937" y2="902" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="950,904.5 950,915.5 962,910" fill="#dc2626"/>
+<line x1="963" y1="904.5" x2="963" y2="915.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="942" y="936" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="1000" y="862" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="1008" y="879" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">SPC</text>
+<text x="1109" y="878.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K64·D64</text>
+<text x="1007" y="913.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C08</text>
+<line x1="1029" y1="910" x2="1040" y2="910" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="1040" y1="910" x2="1055" y2="910" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1055" y1="910" x2="1066" y2="910" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1079" y1="910" x2="1092" y2="910" stroke="#16a34a" stroke-width="1.6"/>
+<text x="1094" y="913.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R05</text>
+<circle cx="1040" cy="910" r="2.3" fill="#0f766e"/>
+<circle cx="1055" cy="910" r="2.3" fill="#0f766e"/>
+<line x1="1040" y1="910" x2="1053" y2="902" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="1066,904.5 1066,915.5 1078,910" fill="#dc2626"/>
+<line x1="1079" y1="904.5" x2="1079" y2="915.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="1058" y="936" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="1116" y="862" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="1124" y="879" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">SPC</text>
+<text x="1225" y="878.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K65·D65</text>
+<text x="1123" y="913.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C09</text>
+<line x1="1145" y1="910" x2="1156" y2="910" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="1156" y1="910" x2="1171" y2="910" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1171" y1="910" x2="1182" y2="910" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1195" y1="910" x2="1208" y2="910" stroke="#16a34a" stroke-width="1.6"/>
+<text x="1210" y="913.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R05</text>
+<circle cx="1156" cy="910" r="2.3" fill="#0f766e"/>
+<circle cx="1171" cy="910" r="2.3" fill="#0f766e"/>
+<line x1="1156" y1="910" x2="1169" y2="902" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="1182,904.5 1182,915.5 1194,910" fill="#dc2626"/>
+<line x1="1195" y1="904.5" x2="1195" y2="915.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="1174" y="936" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="1232" y="862" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="1240" y="879" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">SPC</text>
+<text x="1341" y="878.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K66·D66</text>
+<text x="1239" y="913.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C10</text>
+<line x1="1261" y1="910" x2="1272" y2="910" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="1272" y1="910" x2="1287" y2="910" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1287" y1="910" x2="1298" y2="910" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1311" y1="910" x2="1324" y2="910" stroke="#16a34a" stroke-width="1.6"/>
+<text x="1326" y="913.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R05</text>
+<circle cx="1272" cy="910" r="2.3" fill="#0f766e"/>
+<circle cx="1287" cy="910" r="2.3" fill="#0f766e"/>
+<line x1="1272" y1="910" x2="1285" y2="902" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="1298,904.5 1298,915.5 1310,910" fill="#dc2626"/>
+<line x1="1311" y1="904.5" x2="1311" y2="915.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="1290" y="936" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="1348" y="862" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="1356" y="879" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">←</text>
+<text x="1457" y="878.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K67·D67</text>
+<text x="1355" y="913.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C11</text>
+<line x1="1377" y1="910" x2="1388" y2="910" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="1388" y1="910" x2="1403" y2="910" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1403" y1="910" x2="1414" y2="910" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1427" y1="910" x2="1440" y2="910" stroke="#16a34a" stroke-width="1.6"/>
+<text x="1442" y="913.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R05</text>
+<circle cx="1388" cy="910" r="2.3" fill="#0f766e"/>
+<circle cx="1403" cy="910" r="2.3" fill="#0f766e"/>
+<line x1="1388" y1="910" x2="1401" y2="902" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="1414,904.5 1414,915.5 1426,910" fill="#dc2626"/>
+<line x1="1427" y1="904.5" x2="1427" y2="915.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="1406" y="936" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="1464" y="862" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="1472" y="879" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">↓</text>
+<text x="1573" y="878.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K68·D68</text>
+<text x="1471" y="913.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C12</text>
+<line x1="1493" y1="910" x2="1504" y2="910" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="1504" y1="910" x2="1519" y2="910" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1519" y1="910" x2="1530" y2="910" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1543" y1="910" x2="1556" y2="910" stroke="#16a34a" stroke-width="1.6"/>
+<text x="1558" y="913.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R05</text>
+<circle cx="1504" cy="910" r="2.3" fill="#0f766e"/>
+<circle cx="1519" cy="910" r="2.3" fill="#0f766e"/>
+<line x1="1504" y1="910" x2="1517" y2="902" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="1530,904.5 1530,915.5 1542,910" fill="#dc2626"/>
+<line x1="1543" y1="904.5" x2="1543" y2="915.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="1522" y="936" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="1580" y="862" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="1588" y="879" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">→</text>
+<text x="1689" y="878.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K69·D69</text>
+<text x="1587" y="913.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C13</text>
+<line x1="1609" y1="910" x2="1620" y2="910" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="1620" y1="910" x2="1635" y2="910" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1635" y1="910" x2="1646" y2="910" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1659" y1="910" x2="1672" y2="910" stroke="#16a34a" stroke-width="1.6"/>
+<text x="1674" y="913.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R05</text>
+<circle cx="1620" cy="910" r="2.3" fill="#0f766e"/>
+<circle cx="1635" cy="910" r="2.3" fill="#0f766e"/>
+<line x1="1620" y1="910" x2="1633" y2="902" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="1646,904.5 1646,915.5 1658,910" fill="#dc2626"/>
+<line x1="1659" y1="904.5" x2="1659" y2="915.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="1638" y="936" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="1696" y="862" width="116" height="92" rx="4" fill="#fbfdff" stroke="#dbe4ee" stroke-width="0.9"/>
+<text x="1704" y="879" font-size="10.5" fill="#0f172a" text-anchor="start" font-weight="700">PGDN</text>
+<text x="1805" y="878.5" font-size="8.2" fill="#94a3b8" text-anchor="end" font-weight="400">K70·D70</text>
+<text x="1703" y="913.4" font-size="9.2" fill="#2563eb" text-anchor="start" font-weight="700">C14</text>
+<line x1="1725" y1="910" x2="1736" y2="910" stroke="#2563eb" stroke-width="1.6"/>
+<line x1="1736" y1="910" x2="1751" y2="910" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1751" y1="910" x2="1762" y2="910" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="1775" y1="910" x2="1788" y2="910" stroke="#16a34a" stroke-width="1.6"/>
+<text x="1790" y="913.4" font-size="9.2" fill="#16a34a" text-anchor="start" font-weight="700">R05</text>
+<circle cx="1736" cy="910" r="2.3" fill="#0f766e"/>
+<circle cx="1751" cy="910" r="2.3" fill="#0f766e"/>
+<line x1="1736" y1="910" x2="1749" y2="902" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round"/>
+<polygon points="1762,904.5 1762,915.5 1774,910" fill="#dc2626"/>
+<line x1="1775" y1="904.5" x2="1775" y2="915.5" stroke="#dc2626" stroke-width="2.2"/>
+<text x="1754" y="936" font-size="7.2" fill="#94a3b8" text-anchor="middle" font-weight="400">1N4148</text>
+<rect x="52" y="972" width="1300" height="330" rx="6" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="64" y="994" font-size="13" fill="#0f172a" text-anchor="start" font-weight="700">⑥ 装配与电气说明</text>
+<text x="72" y="1010" font-size="10" fill="#0f172a" text-anchor="start" font-weight="400">1. 矩阵拓扑：14 条列线 C01–C14（U1 推挽输出）+ 5 条行线 R01–R05（U1 内部下拉输入）构成 5×14 交叉矩阵，共 70 键；与固件 redox-w-single-chip 的扫描/防抖逻辑一致。</text>
+<text x="72" y="1041" font-size="10" fill="#0f172a" text-anchor="start" font-weight="400">2. 每键接法（70 键完全相同）：列网络 Cxx → 按键开关 Kx → 1N4148 二极管 → 行网络 Rxx；即二极管阳极 A 接开关，阴极 K（色环）接行线。</text>
+<text x="72" y="1072" font-size="10" fill="#0f172a" text-anchor="start" font-weight="400">3. 二极管方向不可反：色环（阴极 K）必须朝行线 Rxx 一侧；接反该键不触发，还可能造成串键（鬼键）。</text>
+<text x="72" y="1103" font-size="10" fill="#0f172a" text-anchor="start" font-weight="400">4. 矩阵上不需要任何外部电阻或电容：行线用 nRF51822 内部下拉（代码 NRF_GPIO_PIN_PULLDOWN），列线直接输出；模块自带 32MHz 晶振与 2.4G 天线。</text>
+<text x="72" y="1134" font-size="10" fill="#0f172a" text-anchor="start" font-weight="400">5. 电源：CR2032 3V → SW1 → VCC（U1 pad12）；GND 接 U1 pad1、pad11；C1 100nF 必须紧贴模块 VCC/GND 焊接，C2 1µF 可选。</text>
+<text x="72" y="1165" font-size="10" fill="#0f172a" text-anchor="start" font-weight="400">6. 空键与多键位：R4C13（K55）为 KC_NO 占位键，可不焊轴；R5C4–R5C10（K60–K66）7 个键位都映射 KC_SPC（空格），可全焊或只焊其中 1–2 个。</text>
+<text x="72" y="1196" font-size="10" fill="#0f172a" text-anchor="start" font-weight="400">7. 烧录：J1 接 SWD 编程器（VCC 3.3V、SWDIO、SWCLK、GND），烧 KEYBOARD-END_51822_SINGLE-CHIP_70KEYS.hex；SWDIO = pad31，SWCLK = pad32。</text>
+<text x="72" y="1227" font-size="10" fill="#0f172a" text-anchor="start" font-weight="400">8. 布局：YJ-14015 顶部 PCB 天线区域及其下方禁止走线、铺铜、放金属件；电池座尽量远离天线侧；SW1 串在电池正极与 VCC 之间，断开即整机断电。</text>
+<text x="72" y="1258" font-size="10" fill="#0f172a" text-anchor="start" font-weight="400">9. 上电自检：焊接完成后先量 VCC–GND 不短路，再上电；用 SWD 读 ID 正常后烧录固件，配对 Dongle 即可测试 70 键（键值见每格左上角键名）。</text>
+<rect x="1400" y="1190" width="572" height="192" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+<line x1="1400" y1="1230" x2="1972" y2="1230" stroke="#0f172a" stroke-width="1"/>
+<line x1="1400" y1="1262" x2="1972" y2="1262" stroke="#0f172a" stroke-width="1"/>
+<line x1="1400" y1="1294" x2="1972" y2="1294" stroke="#0f172a" stroke-width="1"/>
+<line x1="1400" y1="1326" x2="1972" y2="1326" stroke="#0f172a" stroke-width="1"/>
+<line x1="1400" y1="1358" x2="1972" y2="1358" stroke="#0f172a" stroke-width="1"/>
+<text x="1414" y="1217" font-size="14" fill="#0f172a" text-anchor="start" font-weight="700">QMK 2.4G 一体化键盘 · 键盘端原理图</text>
+<text x="1414" y="1250" font-size="9" fill="#64748b" text-anchor="start" font-weight="400">YJ-14015 单芯片 · 5×14 共 70 键 · Gazell 2.4G（接收端：Dongle 51822 + Pro Micro QMK）</text>
+<text x="1414" y="1281" font-size="9.5" fill="#0f172a" text-anchor="start" font-weight="400">图号：SCH-KBD-01</text>
+<text x="1620" y="1281" font-size="9.5" fill="#0f172a" text-anchor="start" font-weight="400">版本：Rev 1.0</text>
+<text x="1800" y="1281" font-size="9.5" fill="#0f172a" text-anchor="start" font-weight="400">日期：2026-12-31</text>
+<text x="1414" y="1313" font-size="9.5" fill="#0f172a" text-anchor="start" font-weight="400">图纸：A3</text>
+<text x="1620" y="1313" font-size="9.5" fill="#0f172a" text-anchor="start" font-weight="400">页码：1 / 1</text>
+<text x="1800" y="1313" font-size="9.5" fill="#0f172a" text-anchor="start" font-weight="400">软件：QMK redox/wireless</text>
+<text x="1414" y="1344" font-size="9" fill="#0f172a" text-anchor="start" font-weight="400">配套固件：KEYBOARD-END_51822_SINGLE-CHIP_70KEYS.hex</text>
+<text x="1414" y="1374" font-size="9" fill="#64748b" text-anchor="start" font-weight="400">配套图纸：01_YJ14015焊盘引脚图 / 02_键盘矩阵布线图</text>
+</svg>
