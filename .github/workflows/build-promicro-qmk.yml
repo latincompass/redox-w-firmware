@@ -60,13 +60,13 @@ jobs:
              flash_pack/A_接收器Dongle_插电脑/2_DONGLE_ProMicro_QMK_USB.hex
           cp redox_fw/precompiled/KEYBOARD-END_51822_SINGLE-CHIP_70KEYS.hex \
              flash_pack/B_键盘端_电池供电/3_KEYBOARD_51822_单芯片70键_SWD.hex
-          cat > flash_pack/烧录说明.txt <<'EOF'
-Redox-W 完整烧录包（3 片 MCU / 2 块板）
-A_接收器Dongle_插电脑/1_DONGLE_51822_接收器_SWD.hex -> Dongle 上配合 Pro Micro 的 51822 (SWD)
-A_接收器Dongle_插电脑/2_DONGLE_ProMicro_QMK_USB.hex -> Dongle 上的 Pro Micro (USB bootloader)
-B_键盘端_电池供电/3_KEYBOARD_51822_单芯片70键_SWD.hex -> 键盘端唯一 YJ-14015 (SWD)
-三片都要烧；SWD: pyocd flash --erase chip --target NRF51822 <hex>
-EOF
+          printf '%s\n' \
+            'Redox-W 完整烧录包（3 片 MCU / 2 块板）' \
+            'A_接收器Dongle_插电脑/1_DONGLE_51822_接收器_SWD.hex -> Dongle 上配合 Pro Micro 的 51822 (SWD)' \
+            'A_接收器Dongle_插电脑/2_DONGLE_ProMicro_QMK_USB.hex -> Dongle 上的 Pro Micro (USB bootloader)' \
+            'B_键盘端_电池供电/3_KEYBOARD_51822_单芯片70键_SWD.hex -> 键盘端唯一 YJ-14015 (SWD)' \
+            '三片都要烧；SWD: pyocd flash --erase chip --target NRF51822 <hex>' \
+            > flash_pack/烧录说明.txt
           echo "Bundled flash_pack/"
 
       - name: Upload complete 3-hex flash pack
