@@ -122,20 +122,10 @@ int main(void)
 
             // debugging help, for printing keystates to a serial console
             /*
-            for (uint8_t i = 0; i < 10; i++)
+            for (uint8_t i = 0; i < PAYLOAD_LENGTH; i++)
             {
-                app_uart_put(data_buffer[i]);
+                printf(BYTE_TO_BINARY_PATTERN "\r\n", BYTE_TO_BINARY(matrix[i]));
             }
-            printf(BYTE_TO_BINARY_PATTERN " " \
-                   BYTE_TO_BINARY_PATTERN " " \
-                   BYTE_TO_BINARY_PATTERN " " \
-                   BYTE_TO_BINARY_PATTERN " " \
-                   BYTE_TO_BINARY_PATTERN "\r\n", \
-                   BYTE_TO_BINARY(data_payload_left[0]), \
-                   BYTE_TO_BINARY(data_payload_left[1]), \
-                   BYTE_TO_BINARY(data_payload_left[2]), \
-                   BYTE_TO_BINARY(data_payload_left[3]), \
-                   BYTE_TO_BINARY(data_payload_left[4]));
             nrf_delay_us(100);
             */
         }
