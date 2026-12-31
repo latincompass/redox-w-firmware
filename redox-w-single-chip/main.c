@@ -1,9 +1,9 @@
 /*
  * Redox-W single-chip unified keyboard transmitter
  *
- * Scans the full 5 x 14 (70-key) matrix of the unified keyboard with a single
- * Core51822B / YJ-14015 (nRF51822) module: 5 shared rows + 14 columns,
- * all wired directly to the one MCU (no second chip, no inter-half links).
+ * Scans the full 5 x 14 (70-key) matrix of the one-piece keyboard with a single
+ * Core51822B / YJ-14015 (nRF51822) module: 5 rows + 14 columns, all wired
+ * directly to the one MCU (no second chip, no board-to-board wiring).
  *
  * Pure unified protocol:
  *   - one Gazell pipe (pipe 0), base_address_0 only
@@ -37,15 +37,12 @@ static uint8_t ack_payload[NRF_GZLL_CONST_MAX_PAYLOAD_LENGTH];
 /* Go to sleep after 500 ticks (0.5 s) of inactivity */
 #define INACTIVITY_THRESHOLD 500
 
-/* Union of the original left {4, 42, 77} and right {25, 63, 33} tables,
- * identical to the receiver's channel table. */
+/* Gazell channel table, identical to the Dongle receiver's channel table. */
 static uint8_t channel_table[6] = {4, 25, 42, 63, 77, 33};
 
-/* Physical column pins indexed by QMK column 0..13:
- *   COL_PINS[0]  = C01 = P0.10 (pad24, QMK col0,  left outer)
- *   COL_PINS[6]  = C07 = P0.03 (pad17, QMK col6,  left inner)
- *   COL_PINS[7]  = C08 = P0.21 (pad2,  QMK col7,  right inner)
- *   COL_PINS[13] = C14 = P0.29 (pad10, QMK col13, right outer)
+/* Physical column pins indexed by QMK column 0..13 (leftmost -> rightmost):
+ *   COL_PINS[0]  = C01 = P0.10 (pad24, QMK col0,  leftmost column)
+ *   COL_PINS[13] = C14 = P0.29 (pad10, QMK col13, rightmost column)
  */
 static const uint32_t COL_PINS[COLUMNS] = {
     C01, C02, C03, C04, C05, C06, C07,
