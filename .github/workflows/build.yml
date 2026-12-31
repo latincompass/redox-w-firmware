@@ -5,21 +5,11 @@ on:
   push:
     paths:
       - 'redox-w-single-chip/**'
-      - 'redox-w-keyboard-basic/**'
       - 'redox-w-receiver-basic/**'
       - 'Makefile'
       - '.github/workflows/build.yml'
   pull_request:
   workflow_dispatch:
-    inputs:
-      target:
-        description: 'Firmware target to build'
-        required: true
-        default: 'active'
-        type: choice
-        options:
-          - active
-          - all
 
 permissions:
   contents: write
@@ -71,7 +61,6 @@ jobs:
             echo "Linker does not support --no-wchar-size-warning; patching Makefile in runner only"
             sed -i 's/ -Wl,--no-wchar-size-warning//' \
               redox-w-single-chip/custom/armgcc/Makefile \
-              redox-w-keyboard-basic/custom/armgcc/Makefile \
               redox-w-receiver-basic/custom/armgcc/Makefile
           fi
 
@@ -90,17 +79,6 @@ jobs:
           cp redox-w-receiver-basic/custom/armgcc/_build/nrf51822_xxac-receiver.hex \
              DONGLE-END_51822_RECEIVER.hex
 
-      - name: Build original split left/right firmware (obsolete)
-        if: github.event_name == 'workflow_dispatch' && inputs.target == 'all'
-        run: |
-          mkdir -p redox-w-keyboard-basic/custom/armgcc/_build
-          make -C redox-w-keyboard-basic/custom/armgcc \
-            SDK_ROOT="${SDK_ROOT}" GNU_INSTALL_ROOT=/usr
-          cp redox-w-keyboard-basic/custom/armgcc/_build/nrf51822_xxac-keyboard-left.hex \
-             OBSOLETE_OLD-SPLIT_LEFT_51822.hex
-          cp redox-w-keyboard-basic/custom/armgcc/_build/nrf51822_xxac-keyboard-right.hex \
-             OBSOLETE_OLD-SPLIT_RIGHT_51822.hex
-
       - name: Upload keyboard-end hex
         uses: actions/upload-artifact@v4
         with:
@@ -114,17 +92,6 @@ jobs:
         with:
           name: DONGLE-END_51822_RECEIVER_hex
           path: DONGLE-END_51822_RECEIVER.hex
-          if-no-files-found: error
-          retention-days: 90
-
-      - name: Upload obsolete split hex
-        if: github.event_name == 'workflow_dispatch' && inputs.target == 'all'
-        uses: actions/upload-artifact@v4
-        with:
-          name: OBSOLETE_OLD-SPLIT_hex
-          path: |
-            OBSOLETE_OLD-SPLIT_LEFT_51822.hex
-            OBSOLETE_OLD-SPLIT_RIGHT_51822.hex
           if-no-files-found: error
           retention-days: 90
 
@@ -151,7 +118,7 @@ jobs:
             echo "Ready-to-flash hexes are committed automatically to \`precompiled/\`:"
             echo "- \`precompiled/KEYBOARD-END_51822_SINGLE-CHIP_70KEYS.hex\` → **键盘端**唯一那颗 YJ-14015，SWD 烧录，5×14=70 键（Artifact: \`KEYBOARD-END_51822_SINGLE-CHIP_hex\`）"
             echo "- \`precompiled/DONGLE-END_51822_RECEIVER.hex\` → **Dongle 接收端**与 Pro Micro 通过 UART 配合的 51822，SWD 烧录（Artifact: \`DONGLE-END_51822_RECEIVER_hex\`）"
-            echo "- Pro Micro 的 QMK hex 在 \`latincompass/qmk_firmware\` 仓库 \`precompiled/DONGLE-END_PROMICRO_QMK_default.hex\`，走 USB bootloader 烧录"
+            echo "- 本仓库 Actions 只构建以上两个 nRF51822 固件；Pro Micro 的 QMK/VIA hex 由 \`latincompass/qmk_firmware\` 的 Actions 工作流 \`Build Redox-Wireless QMK dongle\` 生成并提供下载"
             echo ""
-            echo "三片 MCU 都要烧；旧分体 left/right 以 \`OBSOLETE_\` 标记，不要烧。"
+            echo "三片 MCU 都要烧；其中 Pro Micro 走 USB bootloader，两颗 51822 走 SWD。"
           } >> "$GITHUB_STEP_SUMMARY"
