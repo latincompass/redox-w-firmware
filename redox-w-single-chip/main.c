@@ -42,13 +42,13 @@ static uint8_t ack_payload[NRF_GZLL_CONST_MAX_PAYLOAD_LENGTH];
 static uint8_t channel_table[6] = {4, 25, 42, 63, 77, 33};
 
 /* Physical column pins indexed by QMK column 0..13:
- *   COL_PINS[0]  = C07 = P0.10 (pad24, QMK col0,  left outer)
- *   COL_PINS[6]  = C01 = P0.03 (pad17, QMK col6,  left inner)
+ *   COL_PINS[0]  = C01 = P0.10 (pad24, QMK col0,  left outer)
+ *   COL_PINS[6]  = C07 = P0.03 (pad17, QMK col6,  left inner)
  *   COL_PINS[7]  = C08 = P0.21 (pad2,  QMK col7,  right inner)
  *   COL_PINS[13] = C14 = P0.29 (pad10, QMK col13, right outer)
  */
 static const uint32_t COL_PINS[COLUMNS] = {
-    C07, C06, C05, C04, C03, C02, C01,
+    C01, C02, C03, C04, C05, C06, C07,
     C08, C09, C10, C11, C12, C13, C14
 };
 
