@@ -2,13 +2,13 @@
 #define __REDOX_W_FIRMWARE_CONFIG_REDOX_W_SINGLE_H__
 
 /*
- * Redox-W single-chip matrix configuration
- * ----------------------------------------
+ * Redox-W single-chip unified keyboard matrix configuration
+ * --------------------------------------------------------
  * One Core51822B / YJ-14015 (nRF51822-compatible) module scans the complete
- * 5 x 14 (70-key) matrix of the unified keyboard directly via 19 GPIOs:
- *   - 5 shared rows,  row0..row4
- *   - 14 columns,     col0..col6 (left block) and col7..col13 (right block)
- * No second MCU, no inter-half long wires, no external pulldowns required.
+ * 5 x 14 (70-key) matrix of the one-piece keyboard directly via 19 GPIOs:
+ *   - 5 rows,    R01..R05  -> QMK row0..row4 (top row -> bottom row)
+ *   - 14 columns C01..C14  -> QMK col0..col13 (leftmost column -> rightmost)
+ * No second MCU, no board-to-board wiring, no external pulldowns required.
  *
  * One 10-byte payload (5 rows x 2 bytes = 14 bits per row) is sent on a single
  * Gazell pipe 0; the Dongle receiver copies it straight into its 10-byte UART
@@ -23,19 +23,14 @@
  * (GND/SWDIO/SWCLK/VCC) is the only programming connector needed.
  *
  * Pin assignment (YJ-14015 pad -> nRF51822 P0.x -> matrix signal):
- *   row0  pad35 / P0.19 (R01)      col0   pad24 / P0.10 (C01)
- *   row1  pad34 / P0.18 (R02)      col1   pad23 / P0.09 (C02)
- *   row2  pad33 / P0.17 (R03)      col2   pad21 / P0.07 (C03)
- *   row3  pad28 / P0.14 (R04)      col3   pad20 / P0.06 (C04)
- *   row4  pad27 / P0.13 (R05)      col4   pad19 / P0.05 (C05)
- *                                  col5   pad18 / P0.04 (C06)
- *   col7  pad2  / P0.21 (C08)      col6   pad17 / P0.03 (C07)
- *   col8  pad3  / P0.22 (C09)
- *   col9  pad4  / P0.23 (C10)      VCC    pad12          GND  pad1 / pad11
- *   col10 pad5  / P0.24 (C11)      SWDIO  pad31          SWCLK pad32
- *   col11 pad6  / P0.25 (C12)
- *   col12 pad9  / P0.28 (C13)      All other pads unused.
- *   col13 pad10 / P0.29 (C14)
+ *   row0 pad35 / P0.19 (R01)   col0  pad24 / P0.10 (C01)   col7  pad2  / P0.21 (C08)
+ *   row1 pad34 / P0.18 (R02)   col1  pad23 / P0.09 (C02)   col8  pad3  / P0.22 (C09)
+ *   row2 pad33 / P0.17 (R03)   col2  pad21 / P0.07 (C03)   col9  pad4  / P0.23 (C10)
+ *   row3 pad28 / P0.14 (R04)   col3  pad20 / P0.06 (C04)   col10 pad5  / P0.24 (C11)
+ *   row4 pad27 / P0.13 (R05)   col4  pad19 / P0.05 (C05)   col11 pad6  / P0.25 (C12)
+ *                              col5  pad18 / P0.04 (C06)   col12 pad9  / P0.28 (C13)
+ *                              col6  pad17 / P0.03 (C07)   col13 pad10 / P0.29 (C14)
+ *   VCC pad12, GND pad1/pad11, SWDIO pad31, SWCLK pad32.
  *
  * Core51822B / YJ-14015 pad -> nRF51822 P0.x map (from redox_rev1.sch / .net):
  *   pad 1,11 = GND           pad 12 = VCC        pad 31 = SWDIO
@@ -47,33 +42,30 @@
  *   pad36=P0.20
  */
 
-/* Columns C01..C07 = QMK col0..col6 (left key block, physical left -> right) */
-#define C01 10    /* P0.10, pad24, col0 (left outer)  */
-#define C02 9     /* P0.09, pad23, col1               */
-#define C03 7     /* P0.07, pad21, col2               */
-#define C04 6     /* P0.06, pad20, col3               */
-#define C05 5     /* P0.05, pad19, col4               */
-#define C06 4     /* P0.04, pad18, col5               */
-#define C07 3     /* P0.03, pad17, col6 (left inner)  */
+/* Columns C01..C14 = QMK col0..col13, numbered left to right across the keyboard */
+#define C01 10    /* P0.10, pad24, col0  (leftmost column)   */
+#define C02 9     /* P0.09, pad23, col1                      */
+#define C03 7     /* P0.07, pad21, col2                      */
+#define C04 6     /* P0.06, pad20, col3                      */
+#define C05 5     /* P0.05, pad19, col4                      */
+#define C06 4     /* P0.04, pad18, col5                      */
+#define C07 3     /* P0.03, pad17, col6                      */
+#define C08 21    /* P0.21, pad2,  col7                      */
+#define C09 22    /* P0.22, pad3,  col8                      */
+#define C10 23    /* P0.23, pad4,  col9                      */
+#define C11 24    /* P0.24, pad5,  col10                     */
+#define C12 25    /* P0.25, pad6,  col11                     */
+#define C13 28    /* P0.28, pad9,  col12                     */
+#define C14 29    /* P0.29, pad10, col13 (rightmost column)  */
 
-/* Columns C08..C14 = QMK col7..col13 (right key block, physical left -> right) */
-#define C08 21    /* P0.21, pad2,  col7  (right inner) */
-#define C09 22    /* P0.22, pad3,  col8               */
-#define C10 23    /* P0.23, pad4,  col9               */
-#define C11 24    /* P0.24, pad5,  col10              */
-#define C12 25    /* P0.25, pad6,  col11              */
-#define C13 28    /* P0.28, pad9,  col12              */
-#define C14 29    /* P0.29, pad10, col13 (right outer) */
-
-/* Shared rows: left rowN and right rowN are wired together */
-#define R01 19    /* P0.19, pad35, row0 */
-#define R02 18    /* P0.18, pad34, row1 */
-#define R03 17    /* P0.17, pad33, row2 */
-#define R04 14    /* P0.14, pad28, row3 */
-#define R05 13    /* P0.13, pad27, row4 */
+/* Rows R01..R05 = QMK row0..row4, numbered top to bottom */
+#define R01 19    /* P0.19, pad35, row0 (top row)    */
+#define R02 18    /* P0.18, pad34, row1              */
+#define R03 17    /* P0.17, pad33, row2              */
+#define R04 14    /* P0.14, pad28, row3              */
+#define R05 13    /* P0.13, pad27, row4 (bottom row) */
 
 #define COLUMNS 14
-#define HALF_COLUMNS 7
 #define ROWS 5
 
 /* Low frequency clock source to be used by the SoftDevice */
