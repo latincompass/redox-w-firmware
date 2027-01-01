@@ -68,10 +68,15 @@
 #define COLUMNS 14
 #define ROWS 5
 
-/* Low frequency clock source to be used by the SoftDevice */
-#define NRF_CLOCK_LFCLKSRC      {.source        = NRF_CLOCK_LF_SRC_XTAL,            \
-                                 .rc_ctiv       = 0,                                \
-                                 .rc_temp_ctiv  = 0,                                \
+/* Low frequency clock source for RTC1 key scan.
+ * Use the internal 32 kHz RC oscillator: it starts in <1 ms on every cold boot
+ * and SYSTEMOFF wake, avoiding the multi-second blocking wait for an external
+ * 32.768 kHz crystal. Gazell's flywheel timer uses the 16 MHz HF crystal, so the
+ * LF source only drives the 1 ms debounce tick and the 0.5 s inactivity timer,
+ * where RC accuracy is more than sufficient. */
+#define NRF_CLOCK_LFCLKSRC      {.source        = NRF_CLOCK_LF_SRC_RC,              \
+                                 .rc_ctiv       = 16,                               \
+                                 .rc_temp_ctiv  = 2,                                \
                                  .xtal_accuracy = NRF_CLOCK_LF_XTAL_ACCURACY_20_PPM}
 
 #endif /* __REDOX_W_FIRMWARE_CONFIG_REDOX_W_SINGLE_H__ */

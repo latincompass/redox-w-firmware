@@ -38,7 +38,9 @@ static uint8_t ack_payload[NRF_GZLL_CONST_MAX_PAYLOAD_LENGTH];
 #define INACTIVITY_THRESHOLD 500
 
 /* Gazell channel table, identical to the Dongle receiver's channel table. */
-static uint8_t channel_table[6] = {4, 25, 42, 63, 77, 33};
+#define CHANNEL_TABLE_SIZE 6
+#define TIMESLOTS_PER_CHANNEL 2
+static uint8_t channel_table[CHANNEL_TABLE_SIZE] = {4, 25, 42, 63, 77, 33};
 
 /* Physical column pins indexed by QMK column 0..13 (leftmost -> rightmost):
  *   COL_PINS[0]  = C01 = P0.10 (pad24, QMK col0,  leftmost column)
@@ -180,13 +182,25 @@ static void rtc_config(void)
 
 int main(void)
 {
+    /* Start LFCLK (internal RC) first so RTC1 can scan immediately after any
+     * cold boot or SYSTEMOFF wake-up; no multi-second crystal startup wait. */
+    lfclk_config();
+
     nrf_gzll_init(NRF_GZLL_MODE_DEVICE);
 
-    nrf_gzll_set_max_tx_attempts(100);
-    nrf_gzll_set_timeslots_per_channel(4);
-    nrf_gzll_set_channel_table(channel_table, 6);
+    /* Fast out-of-sync acquisition per Nordic Gazell guide:
+     *   out_of_sync_timeslots = channel_table_size * host_timeslots_per_channel
+     *   = 6 * 2 = 12 -> one full sweep = 6*12*900us = 64.8 ms.
+     * 250 TX attempts (~225 ms, ~3.5 sweeps) avoid dropping the first packet
+     * on a single unlucky sweep while still bounding current if host is absent. */
+    nrf_gzll_set_max_tx_attempts(250);
+    nrf_gzll_set_timeslots_per_channel(TIMESLOTS_PER_CHANNEL);
+    nrf_gzll_set_timeslots_per_channel_when_device_out_of_sync(CHANNEL_TABLE_SIZE * TIMESLOTS_PER_CHANNEL);
+    nrf_gzll_set_sync_lifetime(3 * CHANNEL_TABLE_SIZE * TIMESLOTS_PER_CHANNEL);
+    nrf_gzll_set_channel_table(channel_table, CHANNEL_TABLE_SIZE);
     nrf_gzll_set_datarate(NRF_GZLL_DATARATE_1MBIT);
     nrf_gzll_set_timeslot_period(900);
+    nrf_gzll_set_tx_power(NRF_GZLL_TX_POWER_4_DBM);
 
     /* Only pipe 0 is used in the unified protocol. */
     nrf_gzll_set_base_address_0(0x01020304);
@@ -194,7 +208,6 @@ int main(void)
 
     nrf_gzll_enable();
 
-    lfclk_config();
     rtc_config();
     gpio_config();
 

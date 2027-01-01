@@ -88,6 +88,8 @@ int main(void)
     nrf_gzll_set_channel_table(channel_table,6);
     nrf_gzll_set_datarate(NRF_GZLL_DATARATE_1MBIT);
     nrf_gzll_set_timeslot_period(900);
+    // Explicitly match the keyboard end's sync/out-of-sync timing (6 * 2 = 12)
+    nrf_gzll_set_timeslots_per_channel(2);
 
     // Addressing (only pipe 0 is used by the unified keyboard)
     nrf_gzll_set_base_address_0(0x01020304);
