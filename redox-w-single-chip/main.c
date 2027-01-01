@@ -36,6 +36,15 @@ static uint8_t ack_payload[NRF_GZLL_CONST_MAX_PAYLOAD_LENGTH];
 #define DEBOUNCE 5
 /* Go to sleep after 500 ticks (0.5 s) of inactivity */
 #define INACTIVITY_THRESHOLD 500
+/* Automatic retransmissions when a packet fails to get an ACK (e.g. cold
+ * start out-of-sync or a brief CR2032 voltage sag during +TX). */
+#define MAX_TX_FAILURE_RETRIES 20
+
+/* Latest stable 10-byte matrix, also used for automatic retry. */
+static uint8_t keys_latest[2 * ROWS] = {0};
+static volatile bool tx_need_send = false;
+static volatile bool tx_retry_pending = false;
+static uint8_t tx_failure_count = 0;
 
 /* Gazell channel table, identical to the Dongle receiver's channel table. */
 #define CHANNEL_TABLE_SIZE 6
@@ -145,8 +154,13 @@ static void handle_send(const uint8_t *keys_buffer)
         debounce_ticks++;
         if (debounce_ticks == DEBOUNCE) {
             /* Single 10-byte payload on pipe 0; receiver copies it straight
-             * into its 10-byte matrix buffer for the UART poll from QMK. */
-            nrf_gzll_add_packet_to_tx_fifo(0, keys_snapshot, 2 * ROWS);
+             * into its 10-byte matrix buffer for the UART poll from QMK.
+             * Queue it from the main loop so a busy TX FIFO never loses it. */
+            for (uint8_t k = 0; k < 2 * ROWS; ++k) {
+                keys_latest[k] = keys_snapshot[k];
+            }
+            tx_need_send = true;
+            tx_failure_count = 0;
             debounce_ticks = 0;
         }
     } else {
@@ -191,16 +205,21 @@ int main(void)
     /* Fast out-of-sync acquisition per Nordic Gazell guide:
      *   out_of_sync_timeslots = channel_table_size * host_timeslots_per_channel
      *   = 6 * 2 = 12 -> one full sweep = 6*12*900us = 64.8 ms.
-     * 250 TX attempts (~225 ms, ~3.5 sweeps) avoid dropping the first packet
-     * on a single unlucky sweep while still bounding current if host is absent. */
-    nrf_gzll_set_max_tx_attempts(250);
+     * CR2032-friendly burst: 80 attempts (~72 ms, ~1.1 sweeps) keeps the
+     * high-current TX burst short so battery voltage recovers between
+     * attempts; failed packets are automatically re-queued from the main
+     * loop (up to MAX_TX_FAILURE_RETRIES) instead of being dropped. */
+    nrf_gzll_set_max_tx_attempts(80);
     nrf_gzll_set_timeslots_per_channel(TIMESLOTS_PER_CHANNEL);
     nrf_gzll_set_timeslots_per_channel_when_device_out_of_sync(CHANNEL_TABLE_SIZE * TIMESLOTS_PER_CHANNEL);
     nrf_gzll_set_sync_lifetime(3 * CHANNEL_TABLE_SIZE * TIMESLOTS_PER_CHANNEL);
     nrf_gzll_set_channel_table(channel_table, CHANNEL_TABLE_SIZE);
     nrf_gzll_set_datarate(NRF_GZLL_DATARATE_1MBIT);
     nrf_gzll_set_timeslot_period(900);
-    nrf_gzll_set_tx_power(NRF_GZLL_TX_POWER_4_DBM);
+    /* 0 dBm instead of +4 dBm: ~10 mA vs ~16 mA peak. An aged CR2032 at
+     * 2.6 V open-circuit sags badly under +4 dBm TX and can drop below the
+     * 16 MHz crystal / radio PLL operating margin. */
+    nrf_gzll_set_tx_power(NRF_GZLL_TX_POWER_0_DBM);
 
     /* Only pipe 0 is used in the unified protocol. */
     nrf_gzll_set_base_address_0(0x01020304);
@@ -212,6 +231,15 @@ int main(void)
     gpio_config();
 
     while (1) {
+        if (tx_need_send || tx_retry_pending) {
+            if (nrf_gzll_add_packet_to_tx_fifo(0, keys_latest, 2 * ROWS)) {
+                tx_need_send = false;
+                tx_retry_pending = false;
+            } else {
+                /* TX FIFO full: let Gazell drain it, then try again. */
+                nrf_delay_ms(2);
+            }
+        }
         __SEV();
         __WFE();
         __WFE();
@@ -229,9 +257,20 @@ void nrf_gzll_device_tx_success(uint32_t pipe, nrf_gzll_device_tx_info_t tx_info
     if (tx_info.payload_received_in_ack) {
         nrf_gzll_fetch_packet_from_rx_fifo(pipe, ack_payload, &ack_payload_length);
     }
+    tx_retry_pending = false;
+    tx_failure_count = 0;
 }
 
-void nrf_gzll_device_tx_failed(uint32_t pipe, nrf_gzll_device_tx_info_t tx_info) {}
+void nrf_gzll_device_tx_failed(uint32_t pipe, nrf_gzll_device_tx_info_t tx_info)
+{
+    /* Re-send the latest matrix on the next main-loop iteration so that a
+     * failed first packet after battery power-on does not require the user to
+     * press another key to establish sync. */
+    if (tx_failure_count < MAX_TX_FAILURE_RETRIES) {
+        tx_failure_count++;
+        tx_retry_pending = true;
+    }
+}
 
 void nrf_gzll_host_rx_data_ready(uint32_t pipe, nrf_gzll_host_rx_info_t rx_info) {}
 void nrf_gzll_disabled() {}
